@@ -26,6 +26,3 @@ Follow [this guide](docker-guide) to use TheHive in docker for ElasticSearch and
 - [Update](Update) TheHive
 - [Backup & restore](Backup_restore)
 
-## User guide
-
-* [User guide](User-guide)
