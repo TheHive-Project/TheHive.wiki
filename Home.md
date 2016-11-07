@@ -1,25 +1,20 @@
-Welcome to the TheHive wiki!
+Welcome to TheHive wiki!
 
+## Pre-requisites
 
-## Hardware spec.
+TheHive uses ElasticSearch to store data. Both software use Java VM. We recommend using a virtual machine with 8vCPU, 8 GB of RAM and 60 GB of disk. You can also use a physical machine with similar specifications.
 
-TheHive uses ElasticSearch to store data and they both run inside Java VM. To be confortable, we recommend using a virtual machine with 8vCPU, 8 GB of RAM and 60 GB of disk. You can also use a physical machine with similar spec.
+## Installation Guides
+### Using docker
+TheHive can be run using docker. Follow [this guide](docker-guide) to use it.
 
-## Install Guides
+### Using binaries
+If you want to use binaries instead of a docker, please follow the steps outlined in the [Installation guide](Installation-guide) for Ubuntu 16.04 LTS.
 
-* From binaries
-    * [Installation guide](Installation-guide) for Ubuntu 16.04 LTS
-
-* Using docker
-
-    * TheHive is also available on [docker.com](http://docker.com). Follow [this guide](docker-guide) to use TheHive in docker for ElasticSearch and TheHive.
-
-## Build The Hive from sources
-
-*  A step-by-step guide is available and helps you to download and build TheHive from source in the [build guide page](Build-guide).
+### Building from sources
+If you'd rather build TheHive from the sources, a [step-by-step guide](Build-guide) is available.
 
 ## Administration Guides
-
-- [TheHive administrator's guide](Administrators-guide)
-- [Update](Update) TheHive
-- [Backup & restore](Backup_restore)
+- [Administrator's guide](Administrators-guide)
+- [Updating](Update)
+- [Backup & Restore](Backup_restore)
