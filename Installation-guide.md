@@ -152,7 +152,7 @@ For advanced configuration, see section [5. Advanced Configuration](#5-advanced-
 Change your current directory to TheHive installation directory, then execute:
 
 ```
-bin/thehive
+bin/thehive -Dconfig.file=/etc/thehive/application.conf
 ```
 
 This command starts an HTTP service on port 9000/tcp. You can change the port by adding "http.port=8080" in the configuration file or add the "-Dhttp.port=8080" parameter to the command line.
