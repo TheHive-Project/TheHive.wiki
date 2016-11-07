@@ -26,7 +26,7 @@ $ curl -XPUT 'http://localhost:9200/_snapshot/the_hive_backup/snapshot_1' -d '{
   "indices": "the_hive_7"
 }'
 ```
-You can backup the last index of The Hive (you can list indices in you ElasticSearch cluster with `curl -s http://localhost:9200/_cat/indices | cut -d ' '  -f3` ) or all indices with `_all` value.
+You can backup the last index of TheHive (you can list indices in you ElasticSearch cluster with `curl -s http://localhost:9200/_cat/indices | cut -d ' '  -f3` ) or all indices with `_all` value.
 
 
 ## 3. Restore data
