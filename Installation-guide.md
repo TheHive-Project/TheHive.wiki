@@ -198,12 +198,12 @@ Some features might need custom configuration like Active Directory or LDAP auth
 
 All configuration parameters should go in the `/etc/thehive/application.conf` file. This file use the [HOCON format](https://github.com/typesafehub/config/blob/master/HOCON.md). All default values can be found in `reference.conf` files for each module:
 
- - [backend reference.conf](https://github.com/CERT-BDF/TheHiveOrigin/blob/master/thehive-backend/conf/reference.conf)
- - [misp reference.conf](https://github.com/CERT-BDF/TheHiveOrigin/blob/master/thehive-misp/conf/reference.conf)
- - [metrics reference.conf](https://github.com/CERT-BDF/TheHiveOrigin/blob/master/thehive-metrics/conf/reference.conf)
+ - [backend reference.conf](https://github.com/CERT-BDF/TheHive/blob/master/thehive-backend/conf/reference.conf)
+ - [misp reference.conf](https://github.com/CERT-BDF/TheHive/blob/master/thehive-misp/conf/reference.conf)
+ - [metrics reference.conf](https://github.com/CERT-BDF/TheHive/blob/master/thehive-metrics/conf/reference.conf)
 
 
-The [advanced configuration](https://github.com/CERT-BDF/TheHiveOrigin/wiki/Administrators-guide#4-advanced-configuration) of the  [Admininistrator's guide](Administrators-guide) provides more details.
+The [advanced configuration](Administrator's-guide#4-advanced-configuration) of the  [Admininistrator's guide](Administrator's-guide) provides more details.
 
 ## 6. Analyzers dependencies
 
