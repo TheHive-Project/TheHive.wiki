@@ -39,7 +39,7 @@ sudo apt-get update
 sudo apt-get install oracle-java8-installer
 ```
 
-## 2.2. Installation of ElasticSearch
+## 2.3. Installation of ElasticSearch
 
 ```
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-key D88E42B4
@@ -47,7 +47,7 @@ echo "deb https://packages.elastic.co/elasticsearch/2.x/debian stable main" | su
 sudo apt-get update && sudo apt-get install elasticsearch
 ```
 
-## 2.3. Installation of NodeJs
+## 2.4. Installation of NodeJs
 
 ```
 sudo apt-get install wget
@@ -56,13 +56,13 @@ sudo apt-get install nodejs
 ```
 
 
-## 2.4. Installation of bower and grunt
+## 2.5. Installation of bower and grunt
 
 ```
 sudo npm install -g bower grunt-cli
 ```
 
-## 2.5. TheHive
+## 2.6. TheHive
 
 ### Download sources
 
