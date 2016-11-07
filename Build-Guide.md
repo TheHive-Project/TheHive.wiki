@@ -15,9 +15,9 @@ The following softwares are required to download and build TheHive.
 * NodeJs with its package manager (NPM)
   * downloadable from https://nodejs.org/en/download/
 * Grunt
-  * After NodeJs installation, run `npm install -g grunt-cli`
+  * After NodeJs installation, run `sudo npm install -g grunt-cli`
 * Bower
-  * After NodeJs installation, run `npm install -g bower`
+  * After NodeJs installation, run `sudo npm install -g bower`
 
 
 # 2. Quick build guide
@@ -27,7 +27,7 @@ Here is the way to install requirements and build the application from sources.
 ## 2.1. Packages
 
 ```
-apt-get install git wget
+sudo apt-get install git wget
 ```
 
 ## 2.2. Installation of Oracle JDK

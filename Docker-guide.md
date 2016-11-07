@@ -1,4 +1,4 @@
-# Install theHive using docker
+# Install TheHive using docker
 
 This guide assume that you will use docker.
 
