@@ -68,7 +68,7 @@ You can have a look in default settings in the following files :
 
 ### 4.2. Database
 
-TheHive uses the search engine ElasticSearch to store all persistent data. ElasticSearch is not part of TheHive package. It must be installed and configured in standalone instance (cf. [ElasticSearch installation guide](https://www.elastic.co/guide/en/elasticsearch/reference/1.7/setup.html)).
+TheHive uses the search engine ElasticSearch to store all persistent data. ElasticSearch is not part of TheHive package. It must be installed and configured in standalone instance (cf. [ElasticSearch installation guide](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup.html)).
 
 Three settings are required to connect to ElasticSearch :
  * the base name of the index
