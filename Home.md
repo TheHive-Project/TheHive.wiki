@@ -17,4 +17,4 @@ If you'd rather build TheHive from the sources, a [step-by-step guide](Build-gui
 ## Administration Guides
 - [Administrator's guide](Administrator's-guide)
 - [Updating](Updating)
-- [Backup & Restore](Backup_restore)
+- [Backup & Restore](Backup--&-Restore)
