@@ -24,8 +24,10 @@ docker --rm \
   --volume /opt/thehive/data:/data \
   certbdf/thehive:latest
 ```
-
-XXX --volume /opt/thehive/conf:/opt/thehive/etc XXX
+If you wish to adapt the default configuration, add a `volume` parameter to overwrite configuration file:
+```
+--volume /path/to/your/application.conf:/opt/docker/conf/application.conf
+```
 
 ## 3. First start
 
