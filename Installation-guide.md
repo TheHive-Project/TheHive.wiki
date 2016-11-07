@@ -15,14 +15,14 @@ Install a minimal Ubuntu 16.04 server system with the following software:
 Make sure your system is up-to-date:
 
 ```
-$ sudo apt-get update
-$ sudo apt-get upgrade
+sudo apt-get update
+sudo apt-get upgrade
 ```
 
 Install the following packages:
 
 ```
-$ sudo apt-get install unzip python python-pip
+sudo apt-get install unzip python python-pip
 ```
 
 # 2. Install a Java Virtual Machine
@@ -161,12 +161,12 @@ This command starts an HTTP service on port 9000/tcp. You can change the port by
 **If you'd rather start the application as a service**, do the following:
 
 ```
-addgroup thehive
-adduser --system thehive
-cp /opt/thehive/install/thehive.service /usr/lib/systemd/system
-chown -R /opt/thehive /opt/thehive-2.9.0
-systemctl enable thehive
-service start thehive
+sudo addgroup thehive
+sudo adduser --system thehive
+sudo cp /opt/thehive/install/thehive.service /usr/lib/systemd/system
+sudo chown -R /opt/thehive /opt/thehive-2.9.0
+sudo systemctl enable thehive
+sudo service start thehive
 ```
 
 Please note that the service may take some time to start.
@@ -210,5 +210,5 @@ The [advanced configuration](https://github.com/CERT-BDF/TheHiveOrigin/wiki/Admi
 TheHive comes with few analyzers by default. Some python modules are requiered to run them successfully :
 
 ```
-pip install requests olefile
+sudo pip install requests olefile
 ```
