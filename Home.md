@@ -15,6 +15,6 @@ If you want to use binaries instead of a docker, please follow the steps outline
 If you'd rather build TheHive from the sources, a [step-by-step guide](Build-guide) is available.
 
 ## Administration Guides
-- [Administrator's guide](Administrators-guide)
-- [Updating](Update)
+- [Administrator's guide](Administrator's-guide)
+- [Updating](Updating)
 - [Backup & Restore](Backup_restore)
