@@ -2,7 +2,7 @@
 
 This document is a step-by-step guide to build TheHive from sources.
 
-## 1. Requirement
+## 1. Pre-requisites
 
 The following softwares are required to download and build TheHive.
 
@@ -79,7 +79,7 @@ cd TheHive/bin
 ```
 
 It will download all dependencies (could be long) then build the back-end.
-This command clean previous build files and create an autonomous package in `target/universal/stage` directory. This packages contains The Hive binaries with required libraries (/lib), analyzers (/analyzers), configuration files (/conf), startup scripts (/bin).
+This command clean previous build files and create an autonomous package in `target/universal/stage` directory. This packages contains TheHive binaries with required libraries (/lib), analyzers (/analyzers), configuration files (/conf), startup scripts (/bin).
 
 
 ### Configure and start elasticsearch
@@ -134,7 +134,7 @@ activator clean stage
 ```
 On *nix systems, this command must be prepend with `./`.
 It will download all dependencies (could be long) then build the back-end.
-This command clean previous build files and create an autonomous package in `target/universal/stage` directory. This packages contains The Hive binaries with required libraries (/lib), analyzers (/analyzers), configuration files (/conf), startup scripts (/bin).
+This command clean previous build files and create an autonomous package in `target/universal/stage` directory. This packages contains TheHive binaries with required libraries (/lib), analyzers (/analyzers), configuration files (/conf), startup scripts (/bin).
 
 ## Build the front-end
 
