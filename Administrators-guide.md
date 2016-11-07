@@ -58,7 +58,7 @@ Some metrics are predefined (in addition to those defined by administrator) like
 
 ### 4.1. Configuration file
 
-The configuration file of The Hive is defined in `conf/application.conf`. This file use the [HOCON format](https://github.com/typesafehub/config/blob/master/HOCON.md). All configuration parameters should go in this file.
+The configuration file of TheHive is defined in `conf/application.conf`. This file use the [HOCON format](https://github.com/typesafehub/config/blob/master/HOCON.md). All configuration parameters should go in this file.
 
 
 You can have a look in default settings in the following files :
@@ -68,7 +68,7 @@ You can have a look in default settings in the following files :
 
 ### 4.2. Database
 
-The Hive uses the search engine ElasticSearch to store all persistent data. ElasticSearch is not part of TheHive package. It must be installed and configured in standalone instance (cf. [ElasticSearch installation guide](https://www.elastic.co/guide/en/elasticsearch/reference/1.7/setup.html)).
+TheHive uses the search engine ElasticSearch to store all persistent data. ElasticSearch is not part of TheHive package. It must be installed and configured in standalone instance (cf. [ElasticSearch installation guide](https://www.elastic.co/guide/en/elasticsearch/reference/1.7/setup.html)).
 
 Three settings are required to connect to ElasticSearch :
  * the base name of the index
@@ -103,7 +103,7 @@ search {
    ...
 ```
 
-The Hive uses the [`transport`](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/modules-transport.html#_tcp_transport) port (9300/tcp by default), not the [`http`](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-http.html) port (9200/tcp).
+TheHive uses the [`transport`](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/modules-transport.html#_tcp_transport) port (9300/tcp by default), not the [`http`](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-http.html) port (9200/tcp).
 
 TheHive versions index schema (mapping) in ElasticSearch. Version number are appended to index base name (the 7th version of the schema uses the index `the_hive_7` if `search.index = the_hive`).
 
