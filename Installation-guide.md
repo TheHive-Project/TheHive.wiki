@@ -207,7 +207,7 @@ The [advanced configuration](https://github.com/CERT-BDF/TheHiveOrigin/wiki/Admi
 
 ## 6. Analyzers dependencies
 
-TheHive comes with few analyzers by default. Some python modules are requiered to run them successfully :
+TheHive comes with few analyzers by default. Some python modules are required to run them successfully :
 
 ```
 sudo pip install requests olefile
