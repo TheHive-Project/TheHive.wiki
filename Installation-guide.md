@@ -119,13 +119,13 @@ docker run \
 
 ## 4.1. Install from Binaries
 
-Binaries must be downloaded from <https://dl.bintray.com/cert-bdf/thehive/thehive-2.9.0.zip>. The archive includes the back-end and the front-end.
+Binaries must be downloaded from <https://dl.bintray.com/cert-bdf/thehive/thehive-latest.zip>. The archive includes the back-end and the front-end.
 
 
 ```
-wget https://dl.bintray.com/cert-bdf/thehive/thehive-2.9.0.zip
-unzip thehive-2.9.0.zip
-ln -s thehive-2.9.0 thehive
+wget https://dl.bintray.com/cert-bdf/thehive/thehive-latest.zip
+unzip thehive-latest.zip
+mv thehive-latest thehive
 ```
 
 ### 4.2. Configuration
@@ -164,7 +164,7 @@ This command starts an HTTP service on port 9000/tcp. You can change the port by
 sudo addgroup thehive
 sudo adduser --system thehive
 sudo cp /opt/thehive/install/thehive.service /usr/lib/systemd/system
-sudo chown -R /opt/thehive /opt/thehive-2.9.0
+sudo chown -R /opt/thehive
 sudo systemctl enable thehive
 sudo service start thehive
 ```
