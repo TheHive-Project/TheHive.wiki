@@ -94,9 +94,13 @@ sudo systemctl enable elasticsearch.service
 sudo service elasticsearch start
 ```
 
+Note that by default, the databse is stored in `/var/lib/elasticsearch`.
+
+
 ## 3.4. ElasticSearch inside a Docker
 
-You can also start ElasticSearch inside a docker:
+You can also start ElasticSearch inside a docker. Use the following command and do not forget to specify the absolute path for persistent data on your host :
+
 ```
 docker run \
   --publish 127.0.0.1:9200:9200 \
