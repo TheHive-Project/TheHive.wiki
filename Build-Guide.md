@@ -73,8 +73,8 @@ git clone https://github.com/CERT-BDF/TheHive.git
 ### Build the projects
 
 ```
-cd TheHive/bin
-./activator clean stage
+cd TheHive
+bin/activator clean stage
 ```
 
 It will download all dependencies (could be long) then build the back-end.
