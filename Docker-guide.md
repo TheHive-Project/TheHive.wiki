@@ -3,19 +3,19 @@
 This guide assume that you will use docker.
 
 
-# 1. Prepare the system
+## 1. Prepare the system
 
 ```
 mkdir -p /opt/thehive/etc /opt/thehive/data
 ```
 
-# 3. Install and run ElasticSearch
+## 3. Install and run ElasticSearch
 
 The database used by TheHive is ElasticSearch. You can also use it with docker as [described in the installation guide](Installation-guide#34-Elasticsearch-inside-a-docker).
 
 Note that you have to specify a path for persistent data. Let's assume that it's `/opt/thehive/data` for this guide.
 
-# 2. Install and run TheHive
+## 2. Install and run TheHive
 
 
 ```
@@ -26,3 +26,8 @@ docker --rm \
 ```
 
 XXX --volume /opt/thehive/conf:/opt/thehive/etc XXX
+
+## 3. First start
+
+- Open your browser and connect to http://ADRESSE_OF_YOUR_SERVER:9000.
+- Follow [4.3. First start in the Installation guide](Installation-guide#43-first-start) to start using TheHive.

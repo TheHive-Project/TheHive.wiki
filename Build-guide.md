@@ -90,7 +90,7 @@ service elasticsearch restart
 ```
 
 
-###  Start the backend (in one terminal)
+###  Start TheHive
 
 ```
 cd TheHive/target/universal/stage/
@@ -103,13 +103,17 @@ play.crypto.secret="$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 64 | head 
 _EOF_
 bin/thehive
 ```
-```
 
-### Open the application (if not done automatically)
+### First start
 
-```
-firefox http://127.0.0.1:3001/
-```
+- Open your browser and connect to http://ADRESSE_OF_YOUR_SERVER:9000.
+- Follow [4.3. First start in the Installation guide](Installation-guide#43-first-start) to start using TheHive.
+
+
+-- _END OF FILE_ --
+
+
+
 
 # Get the sources
 

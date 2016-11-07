@@ -12,17 +12,14 @@ TheHive uses ElasticSearch to store data and they both run inside Java VM. To be
 
 * Using docker
 
-TheHive is also available on [docker.com](http://docker.com).
-
-Follow [this guide](docker-guide) to use TheHive in docker for ElasticSearch and TheHive.
+    * TheHive is also available on [docker.com](http://docker.com). Follow [this guide](docker-guide) to use TheHive in docker for ElasticSearch and TheHive.
 
 ## Build The Hive from sources
 
-* [Build guide](Build-guide)
+*  A step-by-step guide is available and helps you to download and build TheHive from source in the [build guide page](Build-guide).
 
 ## Administration Guides
 
 - [TheHive administrator's guide](Administrators-guide)
 - [Update](Update) TheHive
 - [Backup & restore](Backup_restore)
-
