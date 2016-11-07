@@ -80,6 +80,14 @@ cd TheHive/bin
 It will download all dependencies (could be long) then build the back-end.
 This command clean previous build files and create an autonomous package in `target/universal/stage` directory. This packages contains TheHive binaries with required libraries (/lib), analyzers (/analyzers), configuration files (/conf), startup scripts (/bin).
 
+Binaries are built and stored in `TheHive/target/universal/stage/`. Install them in `/opt/thehive` for example.
+
+```
+sudo cp TheHive/target/universal/stage /opt/thehive
+```
+
+and following the [configuration part of the installation guide](Installation-guide#42-configuration) to run TheHive.
+
 
 ### Configure and start elasticsearch
 
@@ -101,21 +109,9 @@ service elasticsearch restart
 ```
 
 
-###  Start TheHive
-
-Binaries are built and stored in `TheHive/target/universal/stage/`. Install them in `/opt/thehive` for example.
-
-```
-sudo cp TheHive/target/universal/stage /opt/thehive
-```
-
-and following the [configuration part of the installation guide](Installation-guide#42-configuration) to run TheHive.
-
-
 ### First start
 
-- Open your browser and connect to http://ADRESSE_OF_YOUR_SERVER:9000.
-- Follow [4.3. First start in the Installation guide](Installation-guide#43-first-start) to start using TheHive.
+Follow [4.3. First start in the Installation guide](Installation-guide#43-first-start) to start using TheHive.
 
 
 ## Build the front-end only
