@@ -29,5 +29,5 @@ XXX --volume /opt/thehive/conf:/opt/thehive/etc XXX
 
 ## 3. First start
 
-- Open your browser and connect to http://ADRESSE_OF_YOUR_SERVER:9000.
+- Open your browser and connect to http://ADDRESS_OF_YOUR_SERVER:9000.
 - Follow [4.3. First start in the Installation guide](Installation-guide#43-first-start) to start using TheHive.
