@@ -15,3 +15,19 @@ No configuration is required. If it looks like the analyzer is not working, plea
 
 ### Can I use the commercial versions of the databases?
 The current version of TheHive does not offer that possibility. The next major release, slated for the end of 2016, will make that possible.
+
+# Miscellaneous Questions
+### Can I enable HTTPS to connect to TheHive?
+#### TL;DR
+Add the following lines to `/etc/thehive/application.conf`
+
+    https.port: 9443
+    play.server.https.keystore {
+      path: "/path/to/keystore.jks"
+      type: "JKS"
+      password: "password_of_keystore"
+    }
+
+#### Details
+This is a setting of the Play framework and is documented at <https://www.playframework.com/documentation/2.5.x/ConfiguringHttps>
+
