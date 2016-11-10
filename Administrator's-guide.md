@@ -218,7 +218,7 @@ stream.longpolling {
 
 ### 4.6. Entity size limit
 
-By default, HTTP body size is limited to 100KB for textual content (json, xml, text, form data) and 10MB for file upload. This could be too small is most case so you should change it with the following settings :
+Play framework, used by TheHive, sets by default HTTP body size limit to 100KB for textual content (json, xml, text, form data) and 10MB for file upload. This could be too small is most case so you may want to change it with the following settings in the `/etc/thehive/application.conf` file:
 
 ```
 # Max textual content length
@@ -227,7 +227,8 @@ play.http.parser.maxMemoryBuffer=1M
 play.http.parser.maxDiskBuffer=1G
 ```
 
-If you are using nginx reverse proxy in front of TheHive, you should also set `client_max_body_size` parameter (nginx doesn't distinguish text data and file upload).
+If you are using nginx reverse proxy in front of TheHive, be aware that it doesn't distinguish text data and file upload. So, you should also set `client_max_body_size` parameter in nginx server configuration. Set it to the max between file and text size defined in `/etc/thehive/application.conf` file.
+
 
 ### 4.7. Analyzers
 
@@ -356,5 +357,65 @@ metrics {
         #}
         period = 10s
     }
+}
+```
+
+
+## 4.10 HTTPS
+
+You have two solutions to enable HTTPS : configuration the the Play framework used by the application or add an external solution, like `nginx`.
+
+We are considering that you generated your certificates.
+
+### 4.10.1. Enable HTTPS in the application
+
+Add the following lines to `/etc/thehive/application.conf`
+
+    https.port: 9443
+    play.server.https.keystore {
+      path: "/path/to/keystore.jks"
+      type: "JKS"
+      password: "password_of_keystore"
+    }
+
+To import your certificate in the keystore, depending on your situation, you can follow [this documentation](https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores).
+
+**More information**:
+
+This is a setting of the Play framework that is documented on its website [https://www.playframework.com/documentation/2.5.x/ConfiguringHttps](https://www.playframework.com/documentation/2.5.x/ConfiguringHttps).
+
+
+### 4.10.2. Use Nginx as webserver
+
+To use Nginx, you need to consider serving the front-end part, and act as a reverse-proxy for the API.
+
+
+Edit or create the file `/etc/nginx/sites-available/thehive` and add :
+
+```
+server {
+        listen                  443 ssl;
+        server_name             thehive;
+        ssl_certificate         ssl/your_cert.pem;
+        ssl_certificate_key     ssl/your_key.pem;
+        ssl_protocols           TLSv1 TLSv1.1 TLSv1.2;
+        ssl_ciphers             HIGH:!aNULL:!MD5;
+
+        proxy_connect_timeout   600;
+        proxy_send_timeout      600;
+        proxy_read_timeout      600;
+        send_timeout            600;
+        proxy_http_version      1.1;
+        client_max_body_size    2G;
+        proxy_buffering off;
+        client_header_buffer_size 8k;
+
+        location / {
+                root /opt/thehive/releases/current/frontend;  # <--- /ui
+        }
+
+        location /api {
+                proxy_pass      http://127.0.0.1:9000/api;
+        }
 }
 ```
