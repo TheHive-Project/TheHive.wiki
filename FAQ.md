@@ -18,7 +18,9 @@ The current version of TheHive does not offer that possibility. The next major r
 
 # Miscellaneous Questions
 ### Can I enable HTTPS to connect to TheHive?
+
 #### TL;DR
+
 Add the following lines to `/etc/thehive/application.conf`
 
     https.port: 9443
@@ -29,5 +31,5 @@ Add the following lines to `/etc/thehive/application.conf`
     }
 
 #### Details
-This is a setting of the Play framework and is documented at <https://www.playframework.com/documentation/2.5.x/ConfiguringHttps>
 
+You can find details in the [Administrator's guide](https://github.com/CERT-BDF/TheHive/wiki/Administrator's-guide#410-https)
