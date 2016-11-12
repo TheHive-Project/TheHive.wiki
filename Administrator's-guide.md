@@ -274,25 +274,30 @@ analyzer {
 TheHive can connect to one or several MISP servers. Under `misp` key, you can register each MISP server, identified by an arbitrary name. For each of them, you must specify its url, key and optionally tags to add to imported attributes.
 
 ```
+
+## Enable MISP module
+play.modules.enabled += connectors.misp.MispConnector
+
 misp {
   #"MISP-SERVER-ID" {
   #  # URL of MISP server
-  #  url = ""
+  url = ""
   #  # authentication key
-  #  key = ""
+  key = ""
   #  #tags to be added to imported artifact
-  #  tags = ["misp"]
+  tags = ["misp"]
   #}
 
   # truststore to used to validate MISP certificate (if default truststore is not sufficient)
   #cert = /path/to/truststore.jsk
 
-  # Interval between two MISP event import
+  # Interval between two MISP event import in hours (h) or minutes (m)
   interval = 1h
 }
 ```
 
 To sync with a MISP server and retreive events,  edit the `conf/application.conf` file and add the good parameters.
+
 
 
 ### 4.9. Monitoring and performance metrics
@@ -363,13 +368,7 @@ metrics {
 
 ## 4.10 HTTPS
 
-You have two solutions to enable HTTPS : configuration the the Play framework used by the application or add an external solution, like `nginx`.
-
-We are considering that you generated your certificates.
-
-### 4.10.1. Enable HTTPS in the application
-
-Add the following lines to `/etc/thehive/application.conf`
+To enable HTTPS in the application, add the following lines to `/etc/thehive/application.conf`
 
     https.port: 9443
     play.server.https.keystore {
@@ -383,39 +382,3 @@ To import your certificate in the keystore, depending on your situation, you can
 **More information**:
 
 This is a setting of the Play framework that is documented on its website [https://www.playframework.com/documentation/2.5.x/ConfiguringHttps](https://www.playframework.com/documentation/2.5.x/ConfiguringHttps).
-
-
-### 4.10.2. Use Nginx as webserver
-
-To use Nginx, you need to consider serving the front-end part, and act as a reverse-proxy for the API.
-
-
-Edit or create the file `/etc/nginx/sites-available/thehive` and add :
-
-```
-server {
-        listen                  443 ssl;
-        server_name             thehive;
-        ssl_certificate         ssl/your_cert.pem;
-        ssl_certificate_key     ssl/your_key.pem;
-        ssl_protocols           TLSv1 TLSv1.1 TLSv1.2;
-        ssl_ciphers             HIGH:!aNULL:!MD5;
-
-        proxy_connect_timeout   600;
-        proxy_send_timeout      600;
-        proxy_read_timeout      600;
-        send_timeout            600;
-        proxy_http_version      1.1;
-        client_max_body_size    2G;
-        proxy_buffering off;
-        client_header_buffer_size 8k;
-
-        location / {
-                root /opt/thehive/releases/current/frontend;  # <--- /ui
-        }
-
-        location /api {
-                proxy_pass      http://127.0.0.1:9000/api;
-        }
-}
-```
