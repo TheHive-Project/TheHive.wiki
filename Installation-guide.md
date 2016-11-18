@@ -94,7 +94,7 @@ sudo systemctl enable elasticsearch.service
 sudo service elasticsearch start
 ```
 
-Note that by default, the databse is stored in `/var/lib/elasticsearch`.
+Note that by default, the database is stored in `/var/lib/elasticsearch`.
 
 
 ## 3.4. ElasticSearch inside a Docker
@@ -121,8 +121,10 @@ docker run \
 
 Binaries must be downloaded from <https://dl.bintray.com/cert-bdf/thehive/thehive-latest.zip>. The archive includes the back-end and the front-end.
 
+You can install TheHive wherever you want on the filesystem. In this guide, we decided to set it in `/opt`.
 
 ```
+cd /opt
 wget https://dl.bintray.com/cert-bdf/thehive/thehive-latest.zip
 unzip thehive-latest.zip
 mv thehive-latest thehive
@@ -149,9 +151,10 @@ For advanced configuration, see section [5. Advanced Configuration](#5-advanced-
 
 ### 4.3. First start
 
-Change your current directory to TheHive installation directory, then execute:
+Change your current directory to TheHive installation directory, then execute (`/opt` in this guide):
 
 ```
+cd /opt/thehive
 bin/thehive -Dconfig.file=/etc/thehive/application.conf
 ```
 
@@ -164,7 +167,7 @@ This command starts an HTTP service on port 9000/tcp. You can change the port by
 sudo addgroup thehive
 sudo adduser --system thehive
 sudo cp /opt/thehive/install/thehive.service /usr/lib/systemd/system
-sudo chown -R /opt/thehive
+sudo chown -R thehive:thehive /opt/thehive
 sudo systemctl enable thehive
 sudo service start thehive
 ```
