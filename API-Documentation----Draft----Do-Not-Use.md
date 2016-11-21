@@ -8,17 +8,17 @@ TheHive accepts several parameter formats from HTTP request. These formats can b
 
 ### Querystring
 ```
-curl -XPOST http://127.0.0.1:9000/login?user=me&password=secret
+curl -XPOST 'http://127.0.0.1:9000/api/login?user=me&password=secret'
 ```
 
 ### Form url-encoded
 ```
-curl -XPOST http://127.0.0.1:9000 -d user=me -d password=secret
+curl -XPOST 'http://127.0.0.1:9000/api/login' -d user=me -d password=secret
 ```
 
 ### Json in body
 ```
-curl -XPOST http://127.0.0.1:9000 -H 'Content-Type: application/json' -d '{
+curl -XPOST http://127.0.0.1:9000/api/login -H 'Content-Type: application/json' -d '{
   "user": "me",
   "password": "secret"
 }'
@@ -26,7 +26,7 @@ curl -XPOST http://127.0.0.1:9000 -H 'Content-Type: application/json' -d '{
 
 ### Multipart
 ```
-curl -XPOST http://127.0.0.1:8080/ -F '_json=<-;type=application/json' << _EOF_
+curl -XPOST http://127.0.0.1:9000/api/login -F '_json=<-;type=application/json' << _EOF_
 {
   "user": "me",
   "password": "secret"
