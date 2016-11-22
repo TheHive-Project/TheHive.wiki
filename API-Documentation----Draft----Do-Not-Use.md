@@ -1,22 +1,28 @@
-# Getting started
+# Getting Started
 
-TheHive REST APIs are exposed using JSON over HTTP.
+TheHive exposes REST APIs through JSON over HTTP.
 
-## Request format
+## Request formats
 
-TheHive accepts several parameter formats from HTTP request. These formats can be used indifferently. Input data can be in query string, multi-part or directly in body using json format. Hence, the following requests are equivalent :
+TheHive accepts several parameter formats within a HTTP request. They can be used indifferently. Input data can be:
+- a query string
+- URL-encoded form
+- multi-part
+- JSON
 
-### Querystring
+Hence, the requests below are equivalent.
+
+### Query String
 ```
 curl -XPOST 'http://127.0.0.1:9000/api/login?user=me&password=secret'
 ```
 
-### Form url-encoded
+### URL-encoded Form
 ```
 curl -XPOST 'http://127.0.0.1:9000/api/login' -d user=me -d password=secret
 ```
 
-### Json in body
+### JSON
 ```
 curl -XPOST http://127.0.0.1:9000/api/login -H 'Content-Type: application/json' -d '{
   "user": "me",
@@ -24,7 +30,7 @@ curl -XPOST http://127.0.0.1:9000/api/login -H 'Content-Type: application/json' 
 }'
 ```
 
-### Multipart
+### Multi-part
 ```
 curl -XPOST http://127.0.0.1:9000/api/login -F '_json=<-;type=application/json' << _EOF_
 {
@@ -34,90 +40,90 @@ curl -XPOST http://127.0.0.1:9000/api/login -F '_json=<-;type=application/json' 
 _EOF_
 ```
 
-## Response format
+## Response Format
 
-TheHive answers with Json output.
-POST     /api/case/artifact/_search
-## Field types
+TheHive outputs JSON data.
 
- - string : textual data (example "malware").
- - text : textual data. Difference between string and text is how content can be searched. String is searchable as-is whereas for text, words (token) are searchable, not the whole content (example "Ten users have received this ransomware").
- - date : date and time using iso format (example: "20161122T104300+2000")
- - boolean : true or false
- - number : numeric value
- - metrics : Json object that contains only numbers
+## Field Types
 
-Field can be prefixed with "multi-" in order to indicate that multiple value can be provided.
+ - `string` : textual data (example "malware").
+ - `text` : textual data. The difference between `string` and `text` is in the way content can be searched.`string` is searchable as-is whereas `text`,  words (token) are searchable, not the whole content (example "Ten users have received this ransomware").
+ - `date` : date and time using ISO format (example: "20161122T104300+2000")
+ - `boolean` : true or false
+ - `number` : numeric value
+ - `metrics` : JSON object that contains only numbers
+
+Field can be prefixed with `multi-` in order to indicate that multiple values can be provided.
 
 ## Authentication
 
-Most API requires authentication. Credential can be provided using session cookie, an API key or directly using HTTP basic authentication.
-**TODO**
+**THIS SECTION IS NOT COMPLETE**
+Most API calls requires authentication. Credentials can be provided using a session cookie, an API key or directly using HTTP basic authentication.
 
-# TheHive backend
+# TheHive Backend
 
-## Model definition
+## Model Definition
 
-### Common attributes
-
+### Common Attributes
+**THIS SECTION IS NOT COMPLETE**
 All entities share the following attributes:
-**TODO**
+
 
 ### Case
 
 Required attributes:
- - title (text) : Title of the case
- - description (text) : Description of the case
- - severity (number) : Severity of the case (0: not set; 1: low; 2: medium; 3: high) **default=2**
- - startDate (date) : Date and time of the begin of the case **default=now**
- - flag (boolean) : Flag of the case **default=false**
- - tlp (number) : TLP level (cf. https://www.us-cert.gov/tlp) (-1: unknown; 0: white; 1: green; 2: amber; 3: red) **default=-1**
- - status (caseStatus) : Status of the case (*Open*, *Resolved* or *Deleted*) **default=Open**
+ - `title` (text) : title of the case
+ - `description` (text) : description of the case
+ - `severity` (number) : severity of the case (0: not set; 1: low; 2: medium; 3: high) **default=2**
+ - `startDate` (date) : date and time of the begin of the case **default=now**
+ - `flag` (boolean) : flag of the case **default=false**
+ - `tlp` (number) : [TLP](https://www.us-cert.gov/tlp) (`-1`: `unknown`; `0`: `white`; `1`: `green`; `2: amber`; `3: red`) **default=-1**
+ - `status` (caseStatus) : status of the case (*Open*, *Resolved* or *Deleted*) **default=Open**
 
 Optional attributes:
- - tags (multi-string) : Case tags
- - resolutionStatus (caseResolutionStatus) : Resolution status of the case (*Indeterminate*, *FalsePositive*, *TruePositive*, *Other* or *Duplicated*)
- - impactStatus (caseImpactStatus) : Impact status of the case (*NoImpact*, *WithImpact* or *NotApplicable*)
- - summary (text) : Summary of the case, to be provided when closing a case
- - endDate (date) : Resolution date
- - metrics (metrics) : List of metrics
+ - `tags` (multi-string) : case tags
+ - `resolutionStatus` (caseResolutionStatus) : resolution status of the case (*Indeterminate*, *FalsePositive*, *TruePositive*, *Other* or *Duplicated*)
+ - `impactStatus` (caseImpactStatus) : impact status of the case (*NoImpact*, *WithImpact* or *NotApplicable*)
+ - `summary` (text) : summary of the case, to be provided when closing a case
+ - `endDate` (date) : resolution date
+ - `metrics` (metrics) : list of metrics
 
-Attributes generated by backend:
- - caseId (number) : Id of the case (auto-generated)
- - mergeInto (string) : Id of the case created by the merge
- - mergeFrom (multi-string) :  Id of the cases that was merged
+Attributes generated by the backend:
+ - `caseId` (number) : Id of the case (auto-generated)
+ - `mergeInto` (string) : ID of the case created by the merge
+ - `mergeFrom` (multi-string) :  IDs of the cases that were merged
 
 ### Task
 
 Required attributes:
- - title (text) : Title of the task
- - status (taskStatus) : Status of the task (*Waiting*, *InProgress*, *Completed* or *Cancel*) **default=Waiting**
- - flag (boolean) : Flag of the task **default=false**
+ - `title` (text) : title of the task
+ - `status` (taskStatus) : status of the task (*Waiting*, *InProgress*, *Completed* or *Cancel*) **default=Waiting**
+ - `flag` (boolean) : flag of the task **default=false**
 
 Optional attributes:
- - owner (string) : User who owns the task. This is automatically set to current user when status is set to *InProgress*
- - description (text) : Task details
- - startDate (date) : Date of the begin of the task. This is automatically set when status is set to *Open*
- - endDate (date) : Date of the end of the task. This is automatically set when status is set to *Completed*
+ - `owner` (string) : user who owns the task. This is automatically set to current user when status is set to *InProgress*
+ - `description` (text) : task details
+ - `startDate` (date) : date of the beginning of the task. This is automatically set when status is set to *Open*
+ - `endDate` (date) : date of the end of the task. This is automatically set when status is set to *Completed*
 
 ### Observable
 Required attributes:
 
- - data (string) : Content of the observable (read only) observable can't contain data and attachment attributes
- - attachment (attachment) : observable file content (read-only) observable can't contain data and attachment attributes
- - dataType (enumeration) : Type of the observable (read only)
- - message (text) : Description of the observable in the context of the case
- - startDate (date) : Date of observable creation **default=now**
- - tlp (number) : TLP level (cf. https://www.us-cert.gov/tlp) (-1: unknown; 0: white; 1: green; 2: amber; 3: red) **default=2**
- - ioc (boolean) : indicates if the observable is an IOC **default=false**
- - status (artifactStatus) : Status of the observable (*Ok* or *Deleted) **default=Ok**
+ - `data` (string) : content of the observable (read only). An observable can't contain data and attachment attributes
+ - `attachment` (attachment) : observable file content (read-only). An observable can't contain data and attachment attributes
+ - `dataType` (enumeration) : type of the observable (read only)
+ - `message` (text) : description of the observable in the context of the case
+ - `startDate` (date) : date of the observable creation **default=now**
+ - `tlp` (number) : [TLP](https://www.us-cert.gov/tlp) (`-1`: `unknown`; `0`: `white`; `1`: `green`; `2: amber`; `3: red`) **default=2**
+ - `ioc` (boolean) : indicates if the observable is an IOC **default=false**
+ - `status` (artifactStatus) : status of the observable (*Ok* or *Deleted*) **default=Ok**
 
 Optional attributes:
- - tags (multi-string) : Observable tags
+ - `tags` (multi-string) : observable tags
 
-## Case manipulation
+## Case Manipulation
 
-### Create a case
+### Create a Case
 
 A case can be created using the following url :
 ```
@@ -127,13 +133,13 @@ Required case attributes (cf. models) must be provided.
 
 ## Observable manipulation
 
-### List observables of a case
+### List Observables of a Case
 Complete observable list of a case can be retrieve by performing a search:
 ```
 POST     /api/case/artifact/_search
 ```
 Parameters:
- - query: `{ "_parent": { "_type": "case", "_query": { "_id": "<<caseId>>" } } }`
- - range: `all`
+ - `query`: `{ "_parent": { "_type": "case", "_query": { "_id": "<<caseId>>" } } }`
+ - `range`: `all`
 
 \<\<caseId\>\> must be replaced by case id (not the case number !)
