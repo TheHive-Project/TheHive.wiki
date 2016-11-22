@@ -1,3 +1,13 @@
+# Cases and Tasks
+## Templates
+### I Can't Add a Template
+You need to log in as an administrator to add a template.
+
+### Why My Freshly Added Template Doesn't Show Up?
+When you add a new template and hit the `+NEW` button, you don't see it because unlike other events that you can see in the Flow, it is not broadcasted to all the user sessions. So you need to refresh the page before clicking the `+NEW` button.
+
+You don't need to log out then log in again.
+
 # Analyzers
 ## MaxMind
 ### What version of MaxMind TheHive uses?
