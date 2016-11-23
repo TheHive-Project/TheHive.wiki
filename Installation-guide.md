@@ -159,8 +159,9 @@ Change your current directory to TheHive installation directory, then execute (`
 cd /opt/thehive
 bin/thehive -Dconfig.file=/etc/thehive/application.conf
 ```
+It is recommended to use a dedicated non-privilege user to start TheHive. If so, make sure that your user can create log file in `/opt/thehive/conf̀
 
-This command starts an HTTP service on port 9000/tcp. You can change the port by adding "http.port=8080" in the configuration file or add the "-Dhttp.port=8080" parameter to the command line.
+This command starts an HTTP service on port 9000/tcp. You can change the port by adding "http.port=8080" in the configuration file or add the "-Dhttp.port=8080" parameter to the command line. If you run TheHive using a non-privileged user, you can't bind a port under 1024.
 
 
 **If you'd rather start the application as a service**, do the following:
