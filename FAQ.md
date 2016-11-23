@@ -9,6 +9,12 @@ When you add a new template and hit the `+NEW` button, you don't see it because 
 You don't need to log out then log in again.
 
 # Analyzers
+## General
+### I Would Like to Contribute or Request a New Analyzer
+If you'd like to develop or ask for an analyzer that will help you get the most out of TheHive, please open a [feature request](https://github.com/CERT-BDF/TheHive/issues/new) first. This will give us a chance to validate the use cases and avoid having multiple persons working on the same analyzer.
+
+Once validated, you can either develop your analyzer or wait for THeHive Project or a contributor to undertake the task and if everything is alright, we will schedule its addition to a future release.
+
 ## MaxMind
 ### What version of MaxMind TheHive uses?
 TheHive includes the GeoLite2 free City and Country databases.
