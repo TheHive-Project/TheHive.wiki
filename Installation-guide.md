@@ -145,6 +145,8 @@ sudo mkdir /etc/thehive
 play.crypto.secret="$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 64 | head -n 1)"
 _EOF_
 ) | sudo tee -a /etc/thehive/application.conf
+sudo chgrp thehive /etc/thehive/application.conf
+sudo chmod 640 /etc/thehive/application.conf
 ```
 
 For advanced configuration, see section [5. Advanced Configuration](#5-advanced-configuration).
