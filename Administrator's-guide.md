@@ -271,7 +271,7 @@ analyzer {
 
 ### 4.8. MISP
 
-#### Minimal configuration
+#### 4.8.1. Minimal configuration
 
 TheHive can connect to one or several MISP servers. Under `misp` key, you can register each MISP server, identified by an arbitrary name. For each of them, you must specify its url, key and optionally tags to add to imported attributes.
 
@@ -300,7 +300,7 @@ misp {
 
 To sync with a MISP server and retreive events,  edit the `conf/application.conf` file and add the good parameters.
 
-#### Associate a case template
+#### 4.8.2. Associate a case template
 
 TheHive is able to automatically import MISP event in cases with a template.
 
@@ -317,14 +317,14 @@ misp {
     tags = ["misp"]
   # Optional case template
   caseTemplate = "MISP_CASETEMPLATE"
- }
+
 ```
 
 And restart TheHive.
 
 In TheHive application, create a template with the name "MISP_CASETEMPLATE" and thats done. Every MISP event will next be imported in TheHive with this template.
 
-
+![](files/MISP_caseTemplate.png)
 
 ### 4.9. Monitoring and performance metrics
 
