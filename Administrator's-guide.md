@@ -280,14 +280,14 @@ To sync with a MISP server and retrieve events,  edit the `conf/application.conf
 play.modules.enabled += connectors.misp.MispConnector
 
 misp {
-  #"MISP-SERVER-ID" {
-  #  # URL of the MISP server
+  "MISP-SERVER-ID" {
+  # URL of the MISP server
   url = "<The_URL_of_the_MISP_Server_goes_here>"
-  #  # authentication key
+  # authentication key
   key = "<the_auth_key_goes_here>"
-  #  # tags that must be automatically added to the case corresponding to the imported event
+  # tags that must be automatically added to the case corresponding to the imported event
   tags = ["misp"]
-  #}
+  }
 
   # truststore to use to validate the MISP certificate (if the default truststore is not sufficient)
   #cert = /path/to/truststore.jsk
@@ -308,15 +308,16 @@ Then update TheHive's configuration to add a 'caseTemplate' parameter as shown i
 
 ```
 misp {
-  #"MISP-SERVER-ID" {
-  #  # URL of the MISP server
+  "MISP-SERVER-ID" {
+  # URL of the MISP server
   url = "<The_URL_of_the_MISP_Server_goes_here>"
-  #  # authentication key
+  # authentication key
   key = "<the_auth_key_goes_here>"
-  #  # tags that must be automatically added to the case corresponding to the imported event
+  # tags that must be automatically added to the case corresponding to the imported event
   tags = ["misp"]
-  # Case template
+  # case template
   caseTemplate = "MISP_CASETEMPLATE"
+  }
 
 ```
 
