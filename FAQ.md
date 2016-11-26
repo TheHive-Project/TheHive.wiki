@@ -8,6 +8,9 @@ When you add a new template and hit the `+NEW` button, you don't see it because 
 
 You don't need to log out then log in again.
 
+### Can I Use a Specific Template for Imported MISP Events?
+Definitely! You just need to add a `caseTemplate` parameter in the section corresponding to the MISP connector in your `conf/application.conf` file. This is described in the [Administrator's Guide](https://github.com/CERT-BDF/TheHive/wiki/Administrator's-guide#48-misp).
+
 # Analyzers
 ## General
 ### I Would Like to Contribute or Request a New Analyzer
@@ -33,7 +36,7 @@ No configuration is required. If it looks like the analyzer is not working, plea
 The current version of TheHive does not offer that possibility. The next major release, slated for the end of 2016, will make that possible.
 
 # Miscellaneous Questions
-### Can I enable HTTPS to connect to TheHive?
+### Can I Enable HTTPS to Connect to TheHive?
 
 #### TL;DR
 
@@ -48,4 +51,7 @@ Add the following lines to `/etc/thehive/application.conf`
 
 #### Details
 
-You can find details in the [Administrator's guide](https://github.com/CERT-BDF/TheHive/wiki/Administrator's-guide#410-https)
+Please read the corresponding section in the [Administrator's guide](https://github.com/CERT-BDF/TheHive/wiki/Administrator's-guide#410-https).
+
+### Can I Import Events from Multiple MISP Servers?
+Yes, this is possible. For each MISP server, add a `misp` section in your `conf/application.conf` file as described in the [Administrator's Guide](https://github.com/CERT-BDF/TheHive/wiki/Administrator's-guide#48-misp). 
