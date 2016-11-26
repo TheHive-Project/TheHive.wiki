@@ -270,27 +270,24 @@ analyzer {
 **Warning**  : each time you configure a new analyzer, you have to restart the service or the application.
 
 ### 4.8. MISP
+TheHive has the ability to connect to one or several MISP servers. Within the configuration file, you can register your MISP server(s) under the `misp` configuration keyword. Each server shall be identified using an arbitrary name, its `url`, the corresponding authentication `key` and optional `tags` to add to the corresponding cases when importing MISP events.
 
 #### 4.8.1. Minimal configuration
-
-TheHive can connect to one or several MISP servers. Under `misp` key, you can register each MISP server, identified by an arbitrary name. For each of them, you must specify its url, key and optionally tags to add to imported attributes.
-
-
 ```
 ## Enable MISP module
 play.modules.enabled += connectors.misp.MispConnector
 
 misp {
   #"MISP-SERVER-ID" {
-  #  # URL of MISP server
+  #  # URL of the MISP server
   url = ""
   #  # authentication key
   key = ""
-  #  #tags to be added to imported artifact
+  #  # tags that must be automatically added to the case corresponding to the imported event
   tags = ["misp"]
   #}
 
-  # truststore to used to validate MISP certificate (if default truststore is not sufficient)
+  # truststore to use to validate the MISP certificate (if the default truststore is not sufficient)
   #cert = /path/to/truststore.jsk
 
   # Interval between two MISP event import in hours (h) or minutes (m)
@@ -298,20 +295,21 @@ misp {
 }
 ```
 
-To sync with a MISP server and retreive events,  edit the `conf/application.conf` file and add the good parameters.
+To sync with a MISP server and retrieve events,  edit the `conf/application.conf` file and add the adjust the parameters shown above to your setup.
 
 #### 4.8.2. Associate a case template
+As stated in the subsection above, TheHive is able to automatically import MISP events and create cases out of them. This operation leverages the template engine. Thus you'll need to create a case template prior to importing MISP events.
 
-TheHive is able to automatically import MISP event in cases with a template. Let's say a template has been created with the name "MISP_CASETEMPLATE" in TheHive.
+First, create a template. Let's call it **MISP_CASETEMPLATE**.
 
 ![](files/MISP_caseTemplate.png)
 
- Now, just update the configuration of TheHive with a `caseTemplate` option, as follow :
+Then update TheHive's configuration to add a 'caseTemplate' parameter as shown in the example below:
 
 ```
 misp {
   "MISP" {
-  #  # URL of MISP server
+  #  # URL of the MISP server
     url = "http://MYMISPSERVER"
   #  # authentication key
     key = "MYKEY"
@@ -322,7 +320,7 @@ misp {
 
 ```
 
-And restart TheHive. Every new import of MISP event will be with the template "MISP_CASETEMPLATE".
+Last, restart TheHive. Every new import of MISP event will be with the template "MISP_CASETEMPLATE".
 
 ### 4.9. Monitoring and performance metrics
 
