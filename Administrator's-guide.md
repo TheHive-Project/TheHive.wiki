@@ -2,16 +2,16 @@
 
 ## 1. User management
 
-User can be managed in a dedicated page, accessible by "Users" item in "Administration" menu. This page is only available to administrators.
+Users can be managed in a dedicated page, accessible through the `Administration` > `Users` menu. Only administrators may access this page.
 
 ![users](files/adminguide_users.png)
 
-Users are identified by his/her login. Each user has roles. Currently there exists 3 roles :
- - _read_ : all data (except sensitive one) can be read. With this role, an user can't make any change on data. He can't add any case, task, log or observable ; he can't either run analyzers ;
- - _write_ : user with this role can create, remove and change data of any type. This role is for standard users. _write_ role inherits _read_ rights;
- - _admin_ : this role is reserved for administrators of TheHive. It permits to manage users, metrics, case template and observable data types. _admin_ inherits _write_ rights.
+Each user is identified by their login, full name and role. Currently there are 3 roles:
+ - `read` : all non-sensitive data can be read. With this role, a user can't make any change. They can't add a case, task, log or observable. They also can't run analyzers;
+ - `write`: create, remove and change data of any type. This role is for standard users. `write` role inherits `read` rights;
+ - `admin`: this role is reserved for TheHive administrators. Users with this role can manage user accounts, metrics, create case templates and observable data types. `admin` inherits `write` rights.
 
-**Warning**: A User cannot be removed (otherwise audit logs will refers to unknown user) but it can be locked.
+**Warning**: Please note that user accounts cannot be removed once they have been created, otherwise audit logs will refer to an unknown user. However, unwanted or unused accounts can be locked.
 
 ## 2. Case template management
 
