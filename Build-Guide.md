@@ -145,7 +145,7 @@ This command clean previous build files and create an autonomous package in `tar
 Binaries are built and stored in `TheHive/target/universal/stage/`. Install them in `/opt/thehive` for example.
 
 ```
-sudo cp TheHive/target/universal/stage /opt/thehive
+sudo cp -r TheHive/target/universal/stage /opt/thehive
 ```
 
 and following the [configuration part of the installation guide](Installation-guide#42-configuration) to run TheHive.
