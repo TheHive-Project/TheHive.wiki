@@ -24,13 +24,75 @@ The following softwares are required to download and build TheHive.
 
 Here is the way to install requirements and build the application from sources.
 
-## 2.1. Packages
+## 2.1. CentOS/RHEL
+
+### 2.1.1. Packages
+
+```
+sudo yum -y install git bzip2
+```
+
+### 2.1.2. Installation of OpenJDK
+
+```
+sudo yum -y install java-1.8.0-openjdk-devel
+```
+
+### 2.1.3. Installation of ElasticSearch
+
+Download and install the public signing key:
+
+```
+sudo rpm --import https://packages.elastic.co/GPG-KEY-elasticsearch
+```
+
+Add the following in your /etc/yum.repos.d/ directory in a file with a .repo suffix, for example elasticsearch.repo:
+
+```
+cat << __EOF | sudo tee /etc/yum.repos.d/elasticsearch.repo 
+[elasticsearch-2.x]
+name=Elasticsearch repository for 2.x packages
+baseurl=https://packages.elastic.co/elasticsearch/2.x/centos
+gpgcheck=1
+gpgkey=https://packages.elastic.co/GPG-KEY-elasticsearch
+enabled=1
+__EOF
+```
+  
+Your repository is ready for use. You can install ElasticSearch with:
+```
+sudo yum -y install elasticsearch
+```
+
+### 2.1.4. Installation of NodeJs
+
+Install the EPEL Repository:
+
+```
+sudo yum -y install https://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-8.noarch.rpm
+```
+
+You can install NodeJs:
+
+```
+sudo yum -y install nodejs
+```
+
+### 2.1.5. Installation of bower and grunt
+
+```
+sudo npm install -g bower grunt-cli
+```
+
+## 2.2. Ubuntu
+
+### 2.2.1. Packages
 
 ```
 sudo apt-get install git wget
 ```
 
-## 2.2. Installation of Oracle JDK
+### 2.2.2. Installation of Oracle JDK
 
 ```
 sudo echo 'deb http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main' | sudo tee -a /etc/apt/sources.list.d/java.list
@@ -39,7 +101,7 @@ sudo apt-get update
 sudo apt-get install oracle-java8-installer
 ```
 
-## 2.3. Installation of ElasticSearch
+### 2.2.3. Installation of ElasticSearch
 
 ```
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-key D88E42B4
@@ -47,7 +109,7 @@ echo "deb https://packages.elastic.co/elasticsearch/2.x/debian stable main" | su
 sudo apt-get update && sudo apt-get install elasticsearch
 ```
 
-## 2.4. Installation of NodeJs
+### 2.2.4. Installation of NodeJs
 
 ```
 sudo apt-get install wget
@@ -56,13 +118,13 @@ sudo apt-get install nodejs
 ```
 
 
-## 2.5. Installation of bower and grunt
+### 2.2.5. Installation of bower and grunt
 
 ```
 sudo npm install -g bower grunt-cli
 ```
 
-## 2.6. TheHive
+## 2.3. TheHive
 
 ### Download sources
 
