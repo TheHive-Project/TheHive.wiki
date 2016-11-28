@@ -20,9 +20,9 @@ The following softwares are required to download and build TheHive.
   * After NodeJs installation, run `sudo npm install -g bower`
 
 
-# 2. Quick build guide
+# 2. Quick Build Guide
 
-Here is the way to install requirements and build the application from sources.
+To install the requirements and build TheHive from sources, please follow the instructions below depending on your operating system.
 
 ## 2.1. CentOS/RHEL
 
@@ -46,7 +46,7 @@ Download and install the public signing key:
 sudo rpm --import https://packages.elastic.co/GPG-KEY-elasticsearch
 ```
 
-Add the following in your /etc/yum.repos.d/ directory in a file with a .repo suffix, for example elasticsearch.repo:
+Add the following in your `/etc/yum.repos.d/` directory in a file with a `.repo` suffix, for example `elasticsearch.repo`:
 
 ```
 cat << __EOF | sudo tee /etc/yum.repos.d/elasticsearch.repo 
@@ -72,7 +72,7 @@ Install the EPEL Repository:
 sudo yum -y install https://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-8.noarch.rpm
 ```
 
-You can install NodeJs:
+Then, you can install NodeJs:
 
 ```
 sudo yum -y install nodejs
@@ -117,7 +117,6 @@ wget -qO- https://deb.nodesource.com/setup_4.x | bash -
 sudo apt-get install nodejs
 ```
 
-
 ### 2.2.5. Installation of bower and grunt
 
 ```
@@ -140,7 +139,7 @@ bin/activator clean stage
 ```
 
 It will download all dependencies (could be long) then build the back-end.
-This command clean previous build files and create an autonomous package in `target/universal/stage` directory. This packages contains TheHive binaries with required libraries (/lib), analyzers (/analyzers), configuration files (/conf), startup scripts (/bin).
+This command clean previous build files and create an autonomous package in `target/universal/stage` directory. This packages contains TheHive binaries with required libraries (`/lib`), analyzers (`/analyzers`), configuration files (`/conf`) and startup scripts (`/bin`).
 
 Binaries are built and stored in `TheHive/target/universal/stage/`. Install them in `/opt/thehive` for example.
 
@@ -148,7 +147,7 @@ Binaries are built and stored in `TheHive/target/universal/stage/`. Install them
 sudo cp -r TheHive/target/universal/stage /opt/thehive
 ```
 
-and following the [configuration part of the installation guide](Installation-guide#42-configuration) to run TheHive.
+Follow the [configuration part of the installation guide](Installation-guide#42-configuration) to run TheHive.
 
 
 ### Configure and start elasticsearch
@@ -164,7 +163,7 @@ threadpool.search.queue_size: 100000
 threadpool.bulk.queue_size: 1000
 ```
 
-Start the service :
+Start the service:
 
 ```
 service elasticsearch restart
@@ -178,7 +177,7 @@ Follow [4.3. First start in the Installation guide](Installation-guide#43-first-
 
 ## Build the front-end only
 
-Go to front-end directory :
+Go to front-end directory:
 
 ```
 cd TheHive/ui
