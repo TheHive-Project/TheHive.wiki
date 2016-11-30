@@ -218,3 +218,17 @@ TheHive comes with few analyzers by default. Some python modules are required to
 ```
 sudo pip install requests olefile
 ```
+
+## 7. Update
+
+To update TheHive from binaries, just stop the service, download the latest package, rebuild the link `/opt/thehive` and restart the service.
+
+```
+service thehive stop
+cd /opt
+wget https://dl.bintray.com/cert-bdf/thehive/thehive-latest.zip
+unzip thehive-latest.zip
+rm /opt/thehive && ln -s thehive-2.9.1 thehive
+chown -R thehive:thehive /opt/thehive /opt/thehive-2.9.1
+service thehive start
+```
