@@ -141,9 +141,11 @@ datastore {
 
 ### 4.4. Authentication
 
-TheHive supports Local, LDAP and Active Directory for authentication. By default is uses local stored password (in ElasticSearch). Authentication methods are stored in `auth.type` parameter, which is multi-valued. When an user logs in, each authentication method is tried in order until one succeeds.
+TheHive supports Local, LDAP and Active Directory for authentication. By default, it relies on local credentials stored in ElasticSearch.
 
-Default values are :
+Authentication methods are stored in the `auth.type` parameter, which is multi-valued. When an user logs in, each authentication method is tried in order until one succeeds. If no authentication method works, an error is returned and the user cannot log in.
+
+The Default values within the configuration file are:
 ```
 auth {
 	# "type" parameter contains authentication provider. It can be multi-valued (useful for migration)
@@ -192,7 +194,7 @@ session {
 }
 ```
 
-To enable authentication using AD or LDAP edit the `conf/application.conf` file and add the good parameters.
+To enable authentication using AD or LDAP edit the `conf/application.conf` file and supply the values for your environment.
 
 
 ### 4.5. Streaming
