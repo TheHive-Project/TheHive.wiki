@@ -196,6 +196,14 @@ session {
 
 To enable authentication using AD or LDAP edit the `conf/application.conf` file and supply the values for your environment.
 
+In order to use SSL on LDAP or AD, TheHive must be able to validate remote certificate. For that, Java truststore must contain certificate authorities used to generate AD or LDAP certificate. Default JVM truststore contains main official authorities but LDAP or AD certificate probably aren't issue by them.
+
+Use [keytool](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html) to create truststore:
+```
+keytool -import -file /path/to/your/ca.cert -alias InternalCA -keystore /path/to/your/truststore.jks
+```
+
+Then add `-Djavax.net.ssl.trustStore=/path/to/your/truststore.jks` parameter when you start TheHive (or put it in `JAVA_OPTS` environment variable before starting TheHive)
 
 ### 4.5. Streaming
 
