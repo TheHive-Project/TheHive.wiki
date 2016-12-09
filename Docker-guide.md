@@ -15,7 +15,7 @@ Note that you have to specify a path for persistent data. Let's assume that it's
 
 ```
 docker run --rm \
-  --publish 127.0.0.1:9000:9000
+  --publish 127.0.0.1:9000:9000 \
   --volume /opt/thehive/data:/data \
   certbdf/thehive:latest
 ```
