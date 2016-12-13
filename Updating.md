@@ -1,7 +1,6 @@
 #  Update TheHive
-
-TheHive update is simple. You only need to replace package files by new ones. If the schema of the data changes between the two versions, the first request to the application ask the user to start data migration (authentication is not required).
+TheHive is simple to update. You only need to replace your current package files by new ones. If the schema of the data changes between the two versions, the first request to the application asks the user to start a data migration. In this case, authentication is not required.
 
 ![update](files/adminguide_update.png)
 
-This process create a new index in ElasticSearch (suffixed by version of the schema) and copy all data on it (before adapting its format). It is always possible to rollback to previous version  (but all modifications done on the new version will be lost).
+This process creates a new index in ElasticSearch (suffixed by the version of the schema) and copies all the data on it (before adapting its format). It is always possible to rollback to the previous version but all modifications done on the new version will be lost.
