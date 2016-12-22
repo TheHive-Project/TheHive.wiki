@@ -172,7 +172,7 @@ sudo adduser --system thehive
 sudo cp /opt/thehive/install/thehive.service /usr/lib/systemd/system
 sudo chown -R thehive:thehive /opt/thehive
 sudo systemctl enable thehive
-sudo service start thehive
+sudo service thehive start
 ```
 
 Please note that the service may take some time to start.
