@@ -49,6 +49,7 @@ TheHive outputs JSON data.
  - `string` : textual data (example "malware").
  - `text` : textual data. The difference between `string` and `text` is in the way content can be searched.`string` is searchable as-is whereas `text`,  words (token) are searchable, not the whole content (example "Ten users have received this ransomware").
  - `date` : date and time using ISO format (example: "20161122T104300+2000")
+From TheHive 2.10.0, the date use timestamps with milliseconds format. ISO format is still accepted as input but is considered deprecated.
  - `boolean` : true or false
  - `number` : numeric value
  - `metrics` : JSON object that contains only numbers
@@ -57,17 +58,25 @@ Field can be prefixed with `multi-` in order to indicate that multiple values ca
 
 ## Authentication
 
-**THIS SECTION IS NOT COMPLETE**
-Most API calls requires authentication. Credentials can be provided using a session cookie, an API key or directly using HTTP basic authentication.
+Most API calls requires authentication. Credentials can be provided using a session cookie or directly using HTTP basic authentication. (API key is not usable in the current version of TheHive, due to a rethinking of service account **TODO need issue reference**).
+
+Session cookie is suitable for browser authentication, not for a dedicated tool. The easiest solution if you want to write a tool that use TheHive API is to use basic authentication. For example, to list cases, use the following curl command:
+```
+curl -u mylogin:mypassword http://127.0.0.1:9000/api/cases
+```
 
 # TheHive Backend
 
 ## Model Definition
 
 ### Common Attributes
-**THIS SECTION IS NOT COMPLETE**
 All entities share the following attributes:
-
+ - `createdBy` (text) : login of the user who create the entity
+ - `createdAt` (date) : date and time of the creation
+ - `updatedBy` (text) : login of the user who do the last update of the entity
+ - `upadtedAt` (date) : date and time of the last update
+ - `user` (text) : same value as `createdBy` (this field is deprecated)
+This attributes are handled by back-end and can't be directly updated.
 
 ### Case
 
@@ -130,6 +139,26 @@ A case can be created using the following url :
 POST     /api/case
 ```
 Required case attributes (cf. models) must be provided.
+
+#### Examples
+Creation of a simple case:
+```
+curl -XPOST -u myuser:mypassword http://127.0.0.1:9000/api/case -d '{
+  "title": "My first case",
+  "description": "This case have been created by my custom script"
+}'
+```
+
+Creation of another case:
+```
+curl -XPOST -u myuser:mypassword http://127.0.0.1:9000/api/case -d '{
+  "title": "My second case",
+  "description": "This case have been created by my custom script, its severity is high, tlp is red and it contains tags",
+  "severity": 3,
+  "tlp": 3,
+  "tags": ["automatic", "creation"]
+}'
+```
 
 ## Observable manipulation
 
