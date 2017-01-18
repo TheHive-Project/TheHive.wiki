@@ -143,7 +143,7 @@ Required case attributes (cf. models) must be provided.
 #### Examples
 Creation of a simple case:
 ```
-curl -XPOST -u myuser:mypassword http://127.0.0.1:9000/api/case -d '{
+curl -XPOST -u myuser:mypassword -H 'Content-Type: application/json' http://127.0.0.1:9000/api/case -d '{
   "title": "My first case",
   "description": "This case have been created by my custom script"
 }'
@@ -151,7 +151,7 @@ curl -XPOST -u myuser:mypassword http://127.0.0.1:9000/api/case -d '{
 
 Creation of another case:
 ```
-curl -XPOST -u myuser:mypassword http://127.0.0.1:9000/api/case -d '{
+curl -XPOST -u myuser:mypassword -H 'Content-Type: application/json' http://127.0.0.1:9000/api/case -d '{
   "title": "My second case",
   "description": "This case have been created by my custom script, its severity is high, tlp is red and it contains tags",
   "severity": 3,
