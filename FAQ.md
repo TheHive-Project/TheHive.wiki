@@ -1,4 +1,9 @@
 # Cases and Tasks
+
+- [I Can't Add a Template](https://github.com/CERT-BDF/TheHive/wiki/FAQ#i-cant-add-a-template)
+- [Why My Freshly Added Template Doesn't Show Up?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#why-my-freshly-added-template-doesnt-show-up)
+- [Can I Use a Specific Template for Imported MISP Events?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#can-i-use-a-specific-template-for-imported-misp-events)
+
 ## Templates
 ### I Can't Add a Template
 You need to log in as an administrator to add a template.
@@ -12,6 +17,13 @@ You don't need to log out then log in again.
 Definitely! You just need to add a `caseTemplate` parameter in the section corresponding to the MISP connector in your `conf/application.conf` file. This is described in the [Administrator's Guide](https://github.com/CERT-BDF/TheHive/wiki/Administrator's-guide#48-misp).
 
 # Analyzers
+
+- [I Would Like to Contribute or Request a New Analyzer](https://github.com/CERT-BDF/TheHive/wiki/FAQ#i-would-like-to-contribute-or-request-a-new-analyzer)
+- [What version of MaxMind TheHive uses?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#what-version-of-maxmind-thehive-uses)
+- [How often are the databases refreshed?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#how-often-are-the-databases-refreshed)
+- [How shall I configure the MaxMind analyzer?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#how-shall-i-configure-the-maxmind-analyzer)
+- [Can I use the commercial versions of the databases?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#can-i-use-the-commercial-versions-of-the-databases)
+
 ## General
 ### I Would Like to Contribute or Request a New Analyzer
 If you'd like to develop or ask for an analyzer that will help you get the most out of TheHive, please open a [feature request](https://github.com/CERT-BDF/TheHive/issues/new) first. This will give us a chance to validate the use cases and avoid having multiple persons working on the same analyzer.
@@ -35,7 +47,14 @@ No configuration is required. If it looks like the analyzer is not working, plea
 ### Can I use the commercial versions of the databases?
 The current version of TheHive does not offer that possibility. The next major release, slated for the end of 2016, will make that possible.
 
+
+
 # Miscellaneous Questions
+
+- [Can I Enable HTTPS to Connect to TheHive?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#can-i-enable-https-to-connect-to-thehive)
+- [Can I Import Events from Multiple MISP Servers?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#can-i-import-events-from-multiple-misp-servers)
+
+
 ### Can I Enable HTTPS to Connect to TheHive?
 
 #### TL;DR
@@ -54,4 +73,18 @@ Add the following lines to `/etc/thehive/application.conf`
 Please read the corresponding section in the [Administrator's guide](https://github.com/CERT-BDF/TheHive/wiki/Administrator's-guide#410-https).
 
 ### Can I Import Events from Multiple MISP Servers?
-Yes, this is possible. For each MISP server, add a `misp` section in your `conf/application.conf` file as described in the [Administrator's Guide](https://github.com/CERT-BDF/TheHive/wiki/Administrator's-guide#48-misp). 
+Yes, this is possible. For each MISP server, add a `misp` section in your `conf/application.conf` file as described in the [Administrator's Guide](https://github.com/CERT-BDF/TheHive/wiki/Administrator's-guide#48-misp).
+
+
+### Can I connect TheHive to a AWS ElasticSearch service ?
+
+AWS Elasticsearch service only supports HTTP transport protocol and not binary protocol. The Java client used by TheHive only supports binary protocol to communicate with ElasticSearch. As a result, this is not possible for the moment to setup TheHive with AWS Elasticsearch service.
+
+More information here :
+- [http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/aes-limits.html](https://www.elastic.co/guide/en/elasticsearch/reference/5.1/modules-network.html#_transport_and_http_protocols )
+
+> “TCP Transport	: The service supports HTTP on port 80, but does not support TCP transport”
+
+- [https://www.elastic.co/guide/en/elasticsearch/reference/5.1/modules-network.html#_transport_and_http_protocols](https://www.elastic.co/guide/en/elasticsearch/reference/5.1/modules-network.html#_transport_and_http_protocols )
+> “TCP Transport : Used for communication between nodes in the cluster, by the Java Transport client and by the Tribe node.
+> HTTP: Exposes the JSON-over-HTTP interface used by all clients other than the Java clients.”
