@@ -20,7 +20,7 @@ Definitely! You just need to add a `caseTemplate` parameter in the section corre
 
 - [I Would Like to Contribute or Request a New Analyzer](https://github.com/CERT-BDF/TheHive/wiki/FAQ#i-would-like-to-contribute-or-request-a-new-analyzer)
 - [What version of MaxMind TheHive uses?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#what-version-of-maxmind-thehive-uses)
-- [How often are the databases refreshed?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#how-often-are-the-databases-refreshed)
+- [How often are the MaxMind databases refreshed?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#how-often-are-the-databases-refreshed)
 - [How shall I configure the MaxMind analyzer?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#how-shall-i-configure-the-maxmind-analyzer)
 - [Can I use the commercial versions of the databases?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#can-i-use-the-commercial-versions-of-the-databases)
 
@@ -34,7 +34,7 @@ Once validated, you can either develop your analyzer or wait for THeHive Project
 ### What version of MaxMind TheHive uses?
 TheHive includes the GeoLite2 free City and Country databases.
 
-### How often are the databases refreshed?
+### How often are the MaxMind databases refreshed?
 TheHive does not refresh those databases. It is up to you to create a cron job to refresh them at the frequency you want. The files to update are:
 - `analyzers/MaxMind/GeoLite2-City.mmdb`
 - `analyzers/MaxMind/GeoLite2-Country.mmdb`
