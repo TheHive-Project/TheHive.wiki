@@ -113,7 +113,7 @@ sudo apt-get update && sudo apt-get install elasticsearch
 
 ```
 sudo apt-get install wget
-wget -qO- https://deb.nodesource.com/setup_4.x | bash -
+wget -qO- https://deb.nodesource.com/setup_4.x | sudo bash -
 sudo apt-get install nodejs
 ```
 
