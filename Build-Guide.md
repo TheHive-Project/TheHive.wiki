@@ -95,7 +95,7 @@ sudo apt-get install git wget
 ### 2.2.2. Installation of Oracle JDK
 
 ```
-sudo echo 'deb http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main' | sudo tee -a /etc/apt/sources.list.d/java.list
+echo 'deb http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main' | sudo tee -a /etc/apt/sources.list.d/java.list
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-key EEA14886
 sudo apt-get update
 sudo apt-get install oracle-java8-installer
