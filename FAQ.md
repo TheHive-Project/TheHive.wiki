@@ -77,11 +77,9 @@ Please read the corresponding section in the [Administrator's guide](https://git
 Yes, this is possible. For each MISP server, add a `misp` section in your `conf/application.conf` file as described in the [Administrator's Guide](https://github.com/CERT-BDF/TheHive/wiki/Administrator's-guide#48-misp).
 
 
-### Can I connect TheHive to a AWS ElasticSearch service ?
+### Can I connect TheHive to an AWS ElasticSearch service?
 
-AWS Elasticsearch service only supports HTTP transport protocol and not binary protocol. The Java client used by TheHive only supports binary protocol to communicate with ElasticSearch. As a result, this is not possible for the moment to setup TheHive with AWS Elasticsearch service.
-
-More information here :
+AWS Elasticsearch service only supports HTTP transport protocol. It does not support the binary protocol which the Java client used by TheHive relies on to communicate with ElasticSearch. As a result, it is not possible to setup TheHive with AWS Elasticsearch service. More information is available at the following URL:
 - [http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/aes-limits.html](https://www.elastic.co/guide/en/elasticsearch/reference/5.1/modules-network.html#_transport_and_http_protocols )
 
 > “TCP Transport	: The service supports HTTP on port 80, but does not support TCP transport”
@@ -90,8 +88,7 @@ More information here :
 > “TCP Transport : Used for communication between nodes in the cluster, by the Java Transport client and by the Tribe node.
 > HTTP: Exposes the JSON-over-HTTP interface used by all clients other than the Java clients.”
 
+### Do you have any plans for ElasticSearch 5.x support in the future?
 
-### Any plan to support elasticsearch 5.x backend in the future ?
-
-We didn't yet planed to support ES5. It's easier to move from ES2 to ES5 than from 1.X to version 2.
+We haven't planned it yet. Please note that it's easier to move from ES2 to ES5 than from 1.x to version 2.
 We will give it a try as soon as we can and let you know.
