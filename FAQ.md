@@ -21,7 +21,7 @@ Definitely! You just need to add a `caseTemplate` parameter in the section corre
 - [I Would Like to Contribute or Request a New Analyzer](https://github.com/CERT-BDF/TheHive/wiki/FAQ#i-would-like-to-contribute-or-request-a-new-analyzer)
 - [What version of MaxMind TheHive uses?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#what-version-of-maxmind-thehive-uses)
 - [How often are the MaxMind databases refreshed?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#how-often-are-the-databases-refreshed)
-- [How shall I configure the MaxMind analyzer?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#how-shall-i-configure-the-maxmind-analyzer)
+- [How shall I configure the MaxMind analyzer?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#https://github.com/CERT-BDF/TheHive/wiki/FAQ#how-often-are-the-maxmind-databases-refreshed)
 - [Can I use the commercial versions of the databases?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#can-i-use-the-commercial-versions-of-the-databases)
 
 ## General
