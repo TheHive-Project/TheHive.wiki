@@ -53,7 +53,8 @@ The current version of TheHive does not offer that possibility. The next major r
 
 - [Can I Enable HTTPS to Connect to TheHive?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#can-i-enable-https-to-connect-to-thehive)
 - [Can I Import Events from Multiple MISP Servers?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#can-i-import-events-from-multiple-misp-servers)
-
+- [Can I connect TheHive to a AWS ElasticSearch service ?]()
+- [Any plan to support elasticsearch 5.x backend in the future ?]()
 
 ### Can I Enable HTTPS to Connect to TheHive?
 
@@ -85,6 +86,12 @@ More information here :
 
 > “TCP Transport	: The service supports HTTP on port 80, but does not support TCP transport”
 
-- [https://www.elastic.co/guide/en/elasticsearch/reference/5.1/modules-network.html#_transport_and_http_protocols](https://www.elastic.co/guide/en/elasticsearch/reference/5.1/modules-network.html#_transport_and_http_protocols )
+- [https://www.elastic.co/guide/en/elasticsearch/reference/5.1/modules-network.html#_transport_and_http_protocols](https://www.elastic.co/guide/en/elasticsearch/reference/5.1/modules-network.html#_transport_and_http_protocols)
 > “TCP Transport : Used for communication between nodes in the cluster, by the Java Transport client and by the Tribe node.
 > HTTP: Exposes the JSON-over-HTTP interface used by all clients other than the Java clients.”
+
+
+### Any plan to support elasticsearch 5.x backend in the future ?
+
+We didn't yet planed to support ES5. It's easier to move from ES2 to ES5 than from 1.X to version 2.
+We will give it a try as soon as we can and let you know.
