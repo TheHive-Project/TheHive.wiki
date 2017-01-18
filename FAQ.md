@@ -53,8 +53,8 @@ The current version of TheHive does not offer that possibility. The next major r
 
 - [Can I Enable HTTPS to Connect to TheHive?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#can-i-enable-https-to-connect-to-thehive)
 - [Can I Import Events from Multiple MISP Servers?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#can-i-import-events-from-multiple-misp-servers)
-- [Can I connect TheHive to a AWS ElasticSearch service ?]()
-- [Any plan to support elasticsearch 5.x backend in the future ?]()
+- [Can I connect TheHive to a AWS ElasticSearch service ?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#can-i-connect-thehive-to-a-aws-elasticsearch-service-)
+- [Any plan to support elasticsearch 5.x backend in the future ?](https://github.com/CERT-BDF/TheHive/wiki/FAQ#any-plan-to-support-elasticsearch-5x-backend-in-the-future-)
 
 ### Can I Enable HTTPS to Connect to TheHive?
 
