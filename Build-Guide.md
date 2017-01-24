@@ -68,8 +68,9 @@ sudo yum -y install elasticsearch
 
 Install the EPEL Repository:
 
+You should have the "extras" repository enabled, then:  
 ```
-sudo yum -y install https://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-8.noarch.rpm
+sudo yum -y install epel-release
 ```
 
 Then, you can install NodeJs:
