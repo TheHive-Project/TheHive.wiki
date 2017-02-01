@@ -49,7 +49,7 @@ sudo rpm --import https://packages.elastic.co/GPG-KEY-elasticsearch
 Add the following in your `/etc/yum.repos.d/` directory in a file with a `.repo` suffix, for example `elasticsearch.repo`:
 
 ```
-cat << __EOF | sudo tee /etc/yum.repos.d/elasticsearch.repo 
+cat << __EOF | sudo tee /etc/yum.repos.d/elasticsearch.repo
 [elasticsearch-2.x]
 name=Elasticsearch repository for 2.x packages
 baseurl=https://packages.elastic.co/elasticsearch/2.x/centos
@@ -58,7 +58,7 @@ gpgkey=https://packages.elastic.co/GPG-KEY-elasticsearch
 enabled=1
 __EOF
 ```
-  
+
 Your repository is ready for use. You can install ElasticSearch with:
 ```
 sudo yum -y install elasticsearch
@@ -177,15 +177,14 @@ Follow [4.3. First start in the Installation guide](Installation-guide#43-first-
 
 
 ## Build the front-end only
+Building back-end builds also front-end, so you don't need to build front-end separately. This section is useful only for troubleshooting or in order to install front-end in a reverse proxy.
 
 Go to front-end directory:
-
 ```
 cd TheHive/ui
 ```
 
 Install NodeJs libraries (required by building step), bower libraries (javascript libraries downloaded by browser). Then build the front-end :
-
 ```
 npm install
 bower install
