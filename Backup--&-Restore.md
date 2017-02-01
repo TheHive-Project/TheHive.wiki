@@ -23,7 +23,7 @@ $ curl -XPUT 'http://localhost:9200/_snapshot/the_hive_backup' -d '{
 Start the backup by executing the following command :
 ```
 $ curl -XPUT 'http://localhost:9200/_snapshot/the_hive_backup/snapshot_1' -d '{
-  "indices": "the_hive_7"
+  "indices": "the_hive_8"
 }'
 ```
 You can backup the last index of TheHive (you can list indices in you ElasticSearch cluster with `curl -s http://localhost:9200/_cat/indices | cut -d ' '  -f3` ) or all indices with `_all` value.
@@ -35,6 +35,6 @@ Restore will do the reverse actions : it reads backup in your snapshot directory
 ```
 $ curl -XPOST http://localhost:9200/_snapshot/the_hive_backup/snapshot_1/_restore
 {
-  "indices": "the_hive_7"
+  "indices": "the_hive_8"
 }
 ```
