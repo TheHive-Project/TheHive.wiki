@@ -317,3 +317,17 @@ metrics {
     }
 }
 ```
+### HTTPS
+To enable HTTPS in the application, add the following lines to `/etc/thehive/application.conf`
+```
+    https.port: 9443
+    play.server.https.keystore {
+      path: "/path/to/keystore.jks"
+      type: "JKS"
+      password: "password_of_keystore"
+    }
+```
+To import your certificate in the keystore, depending on your situation, you can follow [this documentation](https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores).
+
+**More information**:
+This is a setting of the Play framework that is documented on its website [https://www.playframework.com/documentation/2.5.x/ConfiguringHttps](https://www.playframework.com/documentation/2.5.x/ConfiguringHttps).
