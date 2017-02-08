@@ -14,7 +14,7 @@
 
 ***
 
-**[Backup & Restore](Backup--&-Restore)**
+**[Backup & Restore](Backup-&-Restore)**
 
 **[Build guide](Build-Guide)**
 
