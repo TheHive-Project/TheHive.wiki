@@ -1,28 +1,28 @@
 ## Configuration file
 
-The configuration file of TheHive is defined in `application.conf`. This file use the [HOCON format](https://github.com/typesafehub/config/blob/master/HOCON.md). All configuration parameters should go in this file.
+The configuration file of TheHive is `/etc/thehive/application.conf` by default. This file uses the [HOCON format](https://github.com/typesafehub/config/blob/master/HOCON.md). All configuration parameters should go in this file.
 
-You can have a look in [default settings](Default-configuration)
+You can have a look at the [default settings](Default-configuration).
 
-### Database
+### 1. Database
 
-TheHive uses the search engine ElasticSearch to store all persistent data. ElasticSearch is not part of TheHive package. It must be installed and configured in standalone instance (cf. [ElasticSearch installation guide](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup.html)).
+TheHive uses the Elasticsearch search engine to store all persistent data. Elasticsearch is not part of TheHive package. It must be installed and configured as a standalone instance which can be located on the same machine. For more information on how to set up Elasticsearch, please refer to [Elasticsearch installation guide](https://www.elastic.co/guide/en/Elasticsearch/reference/2.3/setup.html).
 
-Three settings are required to connect to ElasticSearch :
+Three settings are required to connect to Elasticsearch:
  * the base name of the index
  * the name of the cluster
- * the address(es) and port(s) of the ElasticSearch
+ * the address(es) and port(s) of the Elasticsearch instance
 
-Defaults settings are :
+The Defaults settings are:
 
 ```
-# ElasticSearch
+# Elasticsearch
 search {
   # Name of the index
   index = the_hive
-  # Name of the ElasticSearch cluster
+  # Name of the Elasticsearch cluster
   cluster = hive
-  # Address of the ElasticSearch instance
+  # Address of the Elasticsearch instance
   host = ["127.0.0.1:9300"]
   # Scroll keepalive
   keepalive = 1m
@@ -31,9 +31,9 @@ search {
 }
 ```
 
-If you use another configuration of ElasticSearch databse, add the correct parameters to the `application.conf` file.
+If you use a different configuration, modify the parameters accordingly in the `application.conf` file.
 
-If multiple ElasticSearch nodes are used in cluster, addresses of masters must be used for `search.host` setting. All cluster nodes must use the same cluster name :
+If multiple Elasticsearch nodes are used as a cluster, addresses of the master nodes must be used for the `search.host` setting. All cluster nodes must use the same cluster name:
 
 ```
 search {
@@ -41,23 +41,23 @@ search {
    ...
 ```
 
-TheHive uses the [`transport`](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/modules-transport.html#_tcp_transport) port (9300/tcp by default), not the [`http`](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-http.html) port (9200/tcp).
+TheHive uses the [`transport`](https://www.elastic.co/guide/en/Elasticsearch/reference/2.3/modules-transport.html#_tcp_transport) port (9300/tcp by default) and not the [`http`](https://www.elastic.co/guide/en/Elasticsearch/reference/current/modules-http.html) port (9200/tcp).
 
-TheHive versions index schema (mapping) in ElasticSearch. Version number are appended to index base name (the 7th version of the schema uses the index `the_hive_7` if `search.index = the_hive`).
+TheHive versions index schema (mapping) in Elasticsearch. Version number are appended to index base name (the 8th version of the schema uses the index `the_hive_8` if `search.index = the_hive`).
 
-When too many documents are requested to TheHive, it uses the [scroll](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/search-request-scroll.html) feature : result is retrieve using pagination. You can specify the size of the page (`search.pagesize`) and how long pages are keep in ElasticSearch before purge (`search.keepalive`).
+When too many documents are requested to TheHive, it uses the [scroll](https://www.elastic.co/guide/en/Elasticsearch/reference/2.3/search-request-scroll.html) feature: the results are retrieved through pagination. You can specify the size of the page (`search.pagesize`) and how long pages are kept in Elasticsearch ((`search.keepalive`) before purging.
 
-### Datastore
+### 2. Datastore
 
-TheHive stores attachments in ElasticSearch documents. They are split in chunks and each chunk, sent to ElasticSearch, is identified by the hash of the entire attachment and the chunk number.
+TheHive stores attachments as Elasticsearch documents. They are split in chunks and each chunk sent to Elasticsearch is identified by the hash of the entire attachment and the associated chunk number.
 
-The size of chunks (`datastore.chunksize`) can be changed (only for new attachments, already inserted attachments are not changed).
+The chunk size (`datastore.chunksize`) can be changed but any change will only affect new attachments. Existing ones won't be changed.
 
-Attachment are identified by its hash. The algorithm used is configurable (`datastore.hash.main`) but must not be changed after the first attachment insertion (otherwise, the old attachments won't be able to be retrieved).
+An attachment is identified by its hash. The algorithm used is configurable (`datastore.hash.main`) but must not be changed after the first attachment insertion. Otherwise, previous files cannot be retrieved.
 
-Extra hash algorithms can be configured using `datastore.hash.extra`. These hashes are not used to identify the attachment but are shown in user interface (the hash from main algorithm is also shown). If you change extra algorithms, you should inform TheHive and ask it to recompute all hashes (this API is currently disabled. It will be reactivated in the next release).
+Extra hash algorithms can be configured using `datastore.hash.extra`. These hashes are not used to identify the attachment but are shown in the user interface (the hash associated to the main algorithm is also shown). If you change extra algorithms, you should inform TheHive and ask it to recompute all hashes. Please note that the associated API call is currently disabled in Buckfast (v 2.10). It will be reinstated in the next release.
 
-Observables can contains malicious data. When you try to download attachment from observable, it is automatically protected by an encrypted zip. The password is "malware" by default but it can be change with `datastore.attachment.password` setting.
+Observables can contain malicious data. When you try to download an attachment from an observable (typically a file), it is automatically zipped and the resulting ZIP file is password-protected. The default password is **malware** but it can be changed with the `datastore.attachment.password` setting.
 
 Default values are:
 
@@ -77,9 +77,9 @@ datastore {
 }
 ```
 
-### Authentication
+### 3. Authentication
 
-TheHive supports Local, LDAP and Active Directory for authentication. By default, it relies on local credentials stored in ElasticSearch.
+TheHive supports local, LDAP and Active Directory (AD) for authentication. By default, it relies on local credentials stored in Elasticsearch.
 
 Authentication methods are stored in the `auth.type` parameter, which is multi-valued. When an user logs in, each authentication method is tried in order until one succeeds. If no authentication method works, an error is returned and the user cannot log in.
 
@@ -88,7 +88,7 @@ The Default values within the configuration file are:
 auth {
 	# "type" parameter contains authentication provider. It can be multi-valued (useful for migration)
 	# available auth types are:
-	# services.LocalAuthSrv : passwords are stored in user entity (in ElasticSearch). No configuration are required.
+	# services.LocalAuthSrv : passwords are stored in user entity (in Elasticsearch). No configuration are required.
 	# ad : use ActiveDirectory to authenticate users. Configuration is under "auth.ad" key
 	# ldap : use LDAP to authenticate users. Configuration is under "auth.ldap" key
 	type = [local]
@@ -132,26 +132,25 @@ session {
 }
 ```
 
-To enable authentication using AD or LDAP edit the `application.conf` file and supply the values for your environment.
+To enable authentication using AD or LDAP, edit the `application.conf` file and supply the values for your environment.
 
-In order to use SSL on LDAP or AD, TheHive must be able to validate remote certificate. For that, Java truststore must contain certificate authorities used to generate AD or LDAP certificate. Default JVM truststore contains main official authorities but LDAP or AD certificate probably aren't issue by them.
+In order to use SSL on LDAP or AD, TheHive must be able to validate remote certificates. To that end, the Java truststore must contain certificate authorities used to generate the AD and/or LDAP certificates. The Default JVM truststore contains the main official authorities but LDAP and AD certificates are probably not issued by them.
 
-Use [keytool](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html) to create truststore:
+Use [keytool](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html) to create the truststore:
 ```
 keytool -import -file /path/to/your/ca.cert -alias InternalCA -keystore /path/to/your/truststore.jks
 ```
 
-Then add `-Djavax.net.ssl.trustStore=/path/to/your/truststore.jks` parameter when you start TheHive (or put it in `JAVA_OPTS` environment variable before starting TheHive)
+Then add `-Djavax.net.ssl.trustStore=/path/to/your/truststore.jks` parameter when you start TheHive or put it in the `JAVA_OPTS` environment variable before starting TheHive.
 
-### Streaming
+### 4. Streaming (a.k.a The Flow)
+The user interface is automatically updated when data is changed in the back-end. To do this, the back-end sends events to all the connected front-end.s The mechanism used to notify the front-end is called long polling and its settings are:
 
-User interface are automatically updated when data is changed in the back-end. To do this, the back-end send events to all connected front-end. The mechanism used to notify front-end is long polling and its settings are :
+* `refresh` : when there is no notification, close the connection after this duration (the default is 1 minute).
+* `cache` : before polling a session must be created, in order to make sure no event is lost between two polls. If there is no poll during the `cache` setting, the session is destroyed (the default is 15 minutes).
+* `nextItemMaxWait`, `globalMaxWait` :  when an event occurs, it is not immediately sent to the front-ends. The back-end waits `nextItemMaxWait` and up to `globalMaxWait` in case another event can be included in the notification. This mechanism saves many HTTP requests.
 
-* `refresh` : when there no notification, close the connection after this duration (default 1 minute).
-* `cache` : before polling a session must be created, in order to make sure no event is lost between to poll. If there is no poll during the `cache` setting, session is destroyed (default 15 minutes).
-* `nextItemMaxWait`, `globalMaxWait` :  when an event occurs, it is not immediately sent to front-end. Back-end waits `nextItemMaxWait` and up to `globalMaxWait` in case another event can be included in response. This mechanism saves many HTTP request.
-
-Default values are :
+Default values are:
 ```
 # Streaming
 stream.longpolling {
@@ -164,9 +163,8 @@ stream.longpolling {
 }
 ```
 
-### Entity size limit
-
-Play framework, used by TheHive, sets by default HTTP body size limit to 100KB for textual content (json, xml, text, form data) and 10MB for file upload. This could be too small is most case so you may want to change it with the following settings in the `application.conf` file:
+### 5. Entity size limit
+The Play framework used by TheHive sets the HTTP body size limit to 100KB by default for textual content (json, xml, text, form data) and 10MB for file uploads. This could be too small in most cases so you may want to change it with the following settings in the `application.conf` file:
 
 ```
 # Max textual content length
@@ -175,31 +173,31 @@ play.http.parser.maxMemoryBuffer=1M
 play.http.parser.maxDiskBuffer=1G
 ```
 
-If you are using nginx reverse proxy in front of TheHive, be aware that it doesn't distinguish text data and file upload. So, you should also set `client_max_body_size` parameter in nginx server configuration. Set it to the max between file and text size defined in `application.conf` file.
+*Note*: if you are using a NGINX reverse proxy in front of TheHive, be aware that it doesn't distinguish between text data and a file upload. So, you should also set the `client_max_body_size` parameter in your NGINX server configuration to the highest value among two: file upload and text size defined in TheHive `application.conf` file.
 
-### Cortex
-TheHive can use analysis engine Cortex to get additional information on observables. When configured, analyzers available on Cortex become usable on TheHive. First you must enable CortexConnector, then choose an identifier and specify the url for each Cortex server:
+### 6. Cortex
+TheHive can use one or several [Cortex](https://github.com/CERT-BDF/Cortex) analysis engines to get additional information on observables. When configured, analyzers available in Cortex become usable on TheHive. First you must enable `CortexConnector`, choose an identifier then specify the URL for each Cortex server:
 ```
 ## Enable the Cortex module
 play.modules.enabled += connectors.cortex.CortexConnector
 
 cortex {
   "CORTEX-SERVER-ID" {
-    # URL of the CORTEX server
+    # URL of the Cortex server
     url = "<The_URL_of_the_CORTEX_Server_goes_here>"
 }
 ```
 
-Cortex analyzes observables and outputs report in JSON format. TheHive show this report as-is by default. In order to make reports more readable, we offers report templates which are in a separate package and must be install manually:
- - download the report template package at https://dl.bintray.com/cert-bdf/thehive/report-templates.zip
- - log in TheHive using administrator profile
+Cortex analyzes observables and outputs reports in JSON format. TheHive show the report as-is by default. In order to make reports more readable, we provide report templates which are in a separate package and must be installed manually:
+ - download the report template package from https://dl.bintray.com/cert-bdf/thehive/report-templates.zip
+ - log in TheHive using an administrator account
  - go to `Admin` > `Report templates` menu
  - click on `Import templates` button and select the downloaded package
- 
-### MISP
+
+### 7. MISP
 TheHive has the ability to connect to one or several MISP servers. Within the configuration file, you can register your MISP server(s) under the `misp` configuration keyword. Each server shall be identified using an arbitrary name, its `url`, the corresponding authentication `key` and optional `tags` to add to the corresponding cases when importing MISP events.
 
-#### Minimal Configuration
+#### 7.1 Minimal Configuration
 To sync with a MISP server and retrieve events,  edit the `application.conf` file and adjust the example shown below to your setup:
 
 ```
@@ -224,7 +222,7 @@ misp {
 }
 ```
 
-#### Associate a Case Template to MISP Imports
+#### 7.2 Associate a Case Template to MISP Imports
 As stated in the subsection above, TheHive is able to automatically import MISP events and create cases out of them. This operation leverages the template engine. Thus you'll need to create a case template prior to importing MISP events.
 
 First, create a case template. Let's call it **MISP_CASETEMPLATE**.
@@ -250,9 +248,9 @@ misp {
 
 Once the configuration file has been edited, restart TheHive. Every new import of MISP event will generate a case according to the "MISP_CASETEMPLATE" template.
 
-### Monitoring and Performance Metrics
+### 8. Monitoring and Performance Metrics
 
-Performance metrics (response time, call rate to ElasticSearch and HTTP request, throughput, memory used...) can be collected if enabled in configuration.
+Performance metrics (response time, call rate to Elasticsearch and HTTP request, throughput, memory used...) can be collected if enabled in configuration.
 
 Enable it by editing the `application.conf` file, and add:
 
@@ -263,8 +261,7 @@ play.modules.enabled += connectors.metrics.MetricsModule
 metrics.enabled = true
 ```
 
- These metrics can optionally be sent to an external database (graphite, ganglia or influxdb) in order to monitor the health of the platform. This feature is disabled by default
-
+These metrics can optionally be sent to an external database (graphite, ganglia or influxdb) in order to monitor the health of the platform. This feature is disabled by default.
 
 ```
 metrics {
@@ -317,8 +314,8 @@ metrics {
     }
 }
 ```
-### HTTPS
-To enable HTTPS in the application, add the following lines to `/etc/thehive/application.conf`
+### 9. HTTPS
+To enable HTTPS in the application, add the following lines to `/etc/thehive/application.conf`:
 ```
     https.port: 9443
     play.server.https.keystore {
@@ -327,7 +324,7 @@ To enable HTTPS in the application, add the following lines to `/etc/thehive/app
       password: "password_of_keystore"
     }
 ```
-To import your certificate in the keystore, depending on your situation, you can follow [this documentation](https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores).
+To import your certificate in the keystore, depending on your situation, you can follow [Digital Ocean's tutorial](https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores).
 
 **More information**:
-This is a setting of the Play framework that is documented on its website [https://www.playframework.com/documentation/2.5.x/ConfiguringHttps](https://www.playframework.com/documentation/2.5.x/ConfiguringHttps).
+This is a setting of the Play framework that is documented on its website. Please refer to [https://www.playframework.com/documentation/2.5.x/ConfiguringHttps](https://www.playframework.com/documentation/2.5.x/ConfiguringHttps).
