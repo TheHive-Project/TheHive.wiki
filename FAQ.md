@@ -66,6 +66,7 @@ Add the following lines to `/etc/thehive/application.conf`
       password: "password_of_keystore"
     }
 
+HTTP can disabled by adding line `http.port=disabled`
 #### Details
 Please read the [relevant section](https://github.com/CERT-BDF/TheHive/wiki/Configuration#9-https) in the Configuration guide.
 
