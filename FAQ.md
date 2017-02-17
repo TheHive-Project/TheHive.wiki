@@ -37,7 +37,7 @@ Once validated, you can either develop your analyzer or wait for THeHive Project
 Add the following lines to `/etc/thehive/application.conf`
 
     https.port: 9443
-    play.server.https.keystore {
+    play.server.https.keyStore {
       path: "/path/to/keystore.jks"
       type: "JKS"
       password: "password_of_keystore"
