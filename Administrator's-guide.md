@@ -2,11 +2,13 @@
 
 ## 1. User management
 
-Users can be managed in a dedicated page, accessible through the `Administration` > `Users` menu. Only administrators may access this page.
+Users can be managed through the `Administration` > `Users` page. Only administrators may access it. Each user is identified by their login, full name and role.
 
 ![users](files/adminguide_users.png)
 
-Each user is identified by their login, full name and role. Currently there are 3 roles:
+Please note that you still need to create user accounts if you use LDAP or Active Directory authentication. This is necessary for TheHive to retrieve their role and authenticate them against the local database, LDAP and/or AD directories.
+
+There are 3 roles currently:
  - `read` : all non-sensitive data can be read. With this role, a user can't make any change. They can't add a case, task, log or observable. They also can't run analyzers;
  - `write`: create, remove and change data of any type. This role is for standard users. `write` role inherits `read` rights;
  - `admin`: this role is reserved for TheHive administrators. Users with this role can manage user accounts, metrics, create case templates and observable data types. `admin` inherits `write` rights.
