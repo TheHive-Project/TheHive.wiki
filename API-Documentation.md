@@ -85,6 +85,7 @@ Required attributes:
  - `description` (text) : description of the case
  - `severity` (number) : severity of the case (0: not set; 1: low; 2: medium; 3: high) **default=2**
  - `startDate` (date) : date and time of the begin of the case **default=now**
+ - `owner` (string) : user to whom the case has been assigned **default=use who create the case**
  - `flag` (boolean) : flag of the case **default=false**
  - `tlp` (number) : [TLP](https://www.us-cert.gov/tlp) (`-1`: `unknown`; `0`: `white`; `1`: `green`; `2: amber`; `3: red`) **default=-1**
  - `status` (caseStatus) : status of the case (*Open*, *Resolved* or *Deleted*) **default=Open**
