@@ -185,6 +185,7 @@ cortex {
   "CORTEX-SERVER-ID" {
     # URL of the Cortex server
     url = "<The_URL_of_the_CORTEX_Server_goes_here>"
+  }
 }
 ```
 
