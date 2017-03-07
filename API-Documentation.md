@@ -116,6 +116,16 @@ Optional attributes:
  - `startDate` (date) : date of the beginning of the task. This is automatically set when status is set to *Open*
  - `endDate` (date) : date of the end of the task. This is automatically set when status is set to *Completed*
 
+### Log
+
+Required attributes:
+ - `message` (text) : content of the Log
+ - `startDate` (date) : date of the log submission **default=now**
+ - `status` (logStatus) : status of the log (*Ok* or *Deleted*) **default=Ok**
+
+Optional attributes:
+ - `attachment` (attachment) : file attached to the log
+
 ### Observable
 Required attributes:
 
@@ -141,6 +151,8 @@ POST     /api/case
 ```
 Required case attributes (cf. models) must be provided.
 
+This call returns attributes of the created case.
+
 #### Examples
 Creation of a simple case:
 ```
@@ -149,7 +161,25 @@ curl -XPOST -u myuser:mypassword -H 'Content-Type: application/json' http://127.
   "description": "This case have been created by my custom script"
 }'
 ```
-
+It returns:
+```
+{
+  "severity": 3,
+  "createdBy": "myuser",
+  "createdAt": 1488918582777,
+  "caseId": 1,
+  "title": "My first case",
+  "startDate": 1488918582836,
+  "owner": "myuser",
+  "status": "Open",
+  "description": "This case have been created by my custom script",
+  "user": "myuser",
+  "tlp": 2,
+  "flag": false,
+  "id": "AVqqdpY2yQ6w1DNC8aDh",
+  "type":"case"
+}
+```
 Creation of another case:
 ```
 curl -XPOST -u myuser:mypassword -H 'Content-Type: application/json' http://127.0.0.1:9000/api/case -d '{
@@ -173,3 +203,112 @@ Parameters:
  - `range`: `all`
 
 \<\<caseId\>\> must be replaced by case id (not the case number !)
+
+## Task manipulation
+
+### Create a task
+The URL used to create a task is:
+```
+POST /api/case/<<caseId>>/task
+```
+\<\<caseId\>\> must be replaced by case id (not the case number !)
+
+Required task attributes (cf. models) must be provided.
+
+This call returns attributes of the created task.
+
+#### Examples
+Creation of a simple task in case `AVqqdpY2yQ6w1DNC8aDh`:
+```
+curl -XPOST -u myuser:mypassword -H 'Content-Type: application/json' http://127.0.0.1:9000/api/case/AVqqdpY2yQ6w1DNC8aDh/task -d '{
+  "title": "Do something"
+}'
+```
+It returns:
+```
+{
+  "createdAt": 1488918771513,
+  "status": "Waiting",
+  "createdBy": "myuser",
+  "title": "Do something",
+  "order": 0,
+  "user": "myuser",
+  "flag": false,
+  "id":"AVqqeXc9yQ6w1DNC8aDj",
+  "type":"case_task"
+}
+```
+
+Creation of another task:
+```
+curl -XPOST -u myuser:mypassword -H 'Content-Type: application/json' http://127.0.0.1:9000/api/case/AVqqdpY2yQ6w1DNC8aDh/task -d '{
+  "title": "Analyze the malware",
+  "description": "The malware XXX is analyzed using sandbox ...",
+  "owner": "Joe",
+  "status": "InProgress"
+}'
+```
+
+## Log manipulation
+
+### Create a log
+The URL used to create a task is:
+```
+POST /api/case/task/<<taskId>>/log
+```
+\<\<taskId\>\> must be replaced by task id
+
+Required log attributes (cf. models) must be provided.
+
+This call returns attributes of the created log.
+
+#### Examples
+Creation of a simple log in task `AVqqeXc9yQ6w1DNC8aDj`:
+```
+curl -XPOST -u myuser:mypassword -H 'Content-Type: application/json' http://127.0.0.1:9000/api/case/task/AVqqeXc9yQ6w1DNC8aDj/log -d '{
+  "message": "Some message"
+}'
+```
+It returns:
+```
+{
+  "startDate": 1488919949497,
+  "createdBy": "admin",
+  "createdAt": 1488919949495,
+  "user": "myuser",
+  "message":"Some message",
+  "status": "Ok",
+  "id": "AVqqi3C-yQ6w1DNC8aDq",
+  "type":"case_task_log"
+}
+```
+
+If log contain attachment, request must be in multipart format:
+Creation of another log, with attachment:
+```
+curl -XPOST -u myuser:mypassword http://127.0.0.1:9000/api/case/AVqqdpY2yQ6w1DNC8aDh/task -F '_json={"message": "Screenshot of fake site"};type=application/json' -F 'attachment=@screenshot1.png;type=image/png'
+```
+It returns:
+```
+{
+  "createdBy": "myuser",
+  "message": "Screenshot of fake site",
+  "createdAt": 1488920587391,
+  "startDate": 1488920587394,
+  "user": "myuser",
+  "status": "Ok",
+  "attachment": {
+    "name": "screenshot1.png",
+    "hashes": [
+      "086541e99743c6752f5fd4931e256e6e8d5fc7afe47488fb9e0530c390d0ca65",
+      "8b81e038ae0809488f20b5ec7dc91e488ef601e2",
+      "c5883708f42a00c3ab1fba5bbb65786c"
+    ],
+    "size": 15296,
+    "contentType": "image/png",
+    "id": "086541e99743c6752f5fd4931e256e6e8d5fc7afe47488fb9e0530c390d0ca65"
+  },
+  "id": "AVqqlSy0yQ6w1DNC8aDx",
+  "type": "case_task_log"
+}
+```
