@@ -284,7 +284,6 @@ It returns:
 ```
 
 If log contain attachment, request must be in multipart format:
-Creation of another log, with attachment:
 ```
 curl -XPOST -u myuser:mypassword http://127.0.0.1:9000/api/case/AVqqdpY2yQ6w1DNC8aDh/task -F '_json={"message": "Screenshot of fake site"};type=application/json' -F 'attachment=@screenshot1.png;type=image/png'
 ```
