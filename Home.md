@@ -17,6 +17,9 @@ If you want to use binaries instead of a docker, please follow the steps outline
 ### Building from sources
 If you'd rather build TheHive from the sources, a [step-by-step guide](Build-guide) is available.
 
+### Deploy using Ansible
+If you want to deploy TheHive using Ansible, you can refer to the [following repository](https://github.com/drewstinnett/ansible-thehive) contributed by @drewstinnett
+
 ## Administration Guides
 - [Administrator's guide](Administrator's-guide)
 - [Updating](Updating)
