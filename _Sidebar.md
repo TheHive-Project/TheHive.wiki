@@ -18,6 +18,6 @@
 
 **[Build guide](Build-Guide)**
 
-**[API Documentation](API documentation)**
+**[API Documentation](API-documentation)**
 
-**[Default Configuration File](Default configuration)**
+**[Default Configuration File](Default-configuration)**
