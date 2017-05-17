@@ -1,1 +1,1 @@
-Documentation has been moved to [here](https://github.com/CERT-BDF/TheHive/blob/master/docs/installation/build-guide.md)
+Documentation has been moved [here](https://github.com/CERT-BDF/TheHiveDocs/blob/master/installation/build-guide.md)

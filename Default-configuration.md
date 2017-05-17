@@ -1,1 +1,1 @@
-Documentation has been moved to [here](https://github.com/CERT-BDF/TheHive/blob/master/docs/admin/default-configuration.md)
+Documentation has been moved [here](https://github.com/CERT-BDF/TheHiveDocs/blob/master/admin/default-configuration.md)
